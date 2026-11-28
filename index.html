@@ -135,11 +135,34 @@
   .dday { display: inline-flex; align-items: center; gap: 5px; margin-top: 40px; padding: 20px 0; font-size: 15px; line-height: 15px; }
   .dday svg { width: 15px; height: 15px; fill: var(--main); }
 
-  /* ---------- 갤러리 ---------- */
-  .gallery { padding: 40px 16px; }
-  .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-  .gallery-grid button { padding: 0; border: 0; background: #f3f3f3; aspect-ratio: 1; overflow: hidden; display: block; }
-  .gallery-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* ---------- 갤러리 (가로 슬라이드) ---------- */
+  .album { padding: 40px 0; }
+  .album-view { position: relative; }
+  .album-track {
+    display: flex; align-items: center; overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .album-track::-webkit-scrollbar { display: none; }
+  .album-slide { position: relative; flex: 0 0 100%; padding: 0; border: 0; background: none; scroll-snap-align: center; scroll-snap-stop: always; }
+  .album-slide img { display: block; width: 100%; height: auto; }
+  .album-slide.empty { aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; background: #f1ebe4; color: #e3cdbd; }
+  .album-slide.empty:nth-child(2) { background: #ebe3d9; }
+  .album-slide.empty:nth-child(3) { background: #e9e4dc; }
+  .album-slide.empty svg { width: 44px; height: 44px; }
+  .album-nav { position: absolute; top: 50%; width: 44px; height: 56px; margin-top: -28px; padding: 0; border: 0; background: none; color: #fff; z-index: 3; filter: drop-shadow(0 1px 3px rgba(60, 45, 30, .45)); transition: opacity .25s; }
+  .album-nav svg { display: block; width: 14px; height: 24px; margin: 0 auto; }
+  .album-nav.prev { left: 0; }
+  .album-nav.next { right: 0; }
+  .album-nav:disabled { opacity: .3; cursor: default; }
+  .album-hint {
+    position: absolute; right: 12px; top: 17%; z-index: 2; width: 145px; height: 66px; padding: 10px; border-radius: 5px;
+    background: rgba(0, 0, 0, .5); display: flex; align-items: center; justify-content: space-between; pointer-events: none; transition: opacity .4s;
+  }
+  .album-hint.gone { opacity: 0; }
+  .album-hint svg { width: 30px; height: 30px; color: #fff; animation: swipeHint 1.5s ease-in-out infinite; }
+  .album-hint p { flex: 1; font-size: 11px; line-height: 16px; color: #fff; }
+  .album-page { display: inline-block; min-width: 56px; margin-top: 14px; padding: 6px 10px; border-radius: 20px; background: var(--sub); font-size: 13px; line-height: 15px; color: #333; font-variant-numeric: tabular-nums; }
+  @keyframes swipeHint { 0%, 100% { transform: translateX(5px); } 50% { transform: translateX(-5px); } }
   .lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(10, 13, 22, .94); display: none; align-items: center; justify-content: center; }
   .lightbox.open { display: flex; }
   .lightbox img { max-width: 100%; max-height: 86vh; object-fit: contain; }
@@ -181,8 +204,9 @@
   .tl-content p { font-size: 14px; line-height: 23.8px; color: #6f6f6f; }
 
   /* ---------- 마지막 인사, 공유 ---------- */
-  .ending { position: relative; margin-top: 10px; aspect-ratio: 380 / 556; overflow: hidden; background: #f7f7f7 center / cover no-repeat; color: #fff; }
-  .ending::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .2); }
+  .ending { position: relative; margin-top: 10px; aspect-ratio: 380 / 556; overflow: hidden; background: linear-gradient(#dccfc2, #c5b09f) center / cover no-repeat; color: #fff; }
+  .ending.has-photo::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .2); }
+  .ending-msg, .ending-names { text-shadow: 0 1px 5px rgba(84, 62, 44, .25); }
   .ending-msg { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); font-size: 18px; line-height: 28.8px; letter-spacing: .4px; }
   .ending-names { position: absolute; left: 0; right: 0; bottom: 13%; font-size: 16px; line-height: 16px; }
   .share { width: 90%; margin: 30px auto 0; border-top: 1px solid #ddd; padding: 20px 0 10px; }
@@ -204,6 +228,8 @@
   .edit .cover.slot-empty > .slot-hint { bottom: auto; top: 10px; }
   .edit .tl-thumb.slot-empty svg, .edit .pf-frame.slot-empty svg { display: none; }
   .edit .tl-thumb.slot-empty > .slot-hint { bottom: 50%; transform: translate(-50%, 50%); }
+  .edit .album-slide.slot-empty svg { display: none; }
+  .edit .album-slide.slot-empty > .slot-hint { bottom: 50%; transform: translate(-50%, 50%); }
   .edit-chip { display: none; }
   .edit .edit-chip { display: block; position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 45; background: #fff7d6; color: #5c4a00; border: 1px solid #ecd98a; font-size: 11px; line-height: 1.5; padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
 
@@ -231,8 +257,11 @@
   <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21.4C5.4 16.3 2 12.6 2 8.6 2 5.5 4.4 3.2 7.3 3.2c1.9 0 3.6.9 4.7 2.5 1.1-1.6 2.8-2.5 4.7-2.5 2.9 0 5.3 2.3 5.3 5.4 0 4-3.4 7.7-10 12.8z"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.400 2.900 1.100-6.100-4.500-4.200 6.100-.8z"/></symbol>
   <symbol id="i-navi" viewBox="0 0 16 18"><path d="M8 .8l6.500 3.700v8L8 17.200 1.500 12.500v-8z" fill="#3b78dc"/><path d="M5.2 11.200V8.600a1 1 0 0 1 1-1h3.100V5.900l2.600 2.500-2.600 2.500V9.200H6.800v2z" fill="#fff"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 14 24"><path d="M11.5 2L2.5 12l9 10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 14 24"><path d="M2.5 2l9 10-9 10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-swipe" viewBox="0 0 30 30"><circle cx="15" cy="15" r="4.5" fill="currentColor"/><path d="M8 10l-5 5 5 5M22 10l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M10 14a4.200 4.200 0 0 0 6 0l3-3a4.200 4.200 0 0 0-6-6l-1 1M14 10a4.200 4.200 0 0 0-6 0l-3 3a4.200 4.200 0 0 0 6 6l1-1"/></symbol>
-  <symbol id="i-share" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.600 2 11c0 2.800 1.800 5.300 4.600 6.700-.2.800-.7 2.600-.8 3-.1.500.2.500.4.400.2-.1 2.800-1.900 3.900-2.700.6.100 1.200.1 1.900.1 5.500 0 10-3.600 10-8S17.500 3 12 3z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.600 2 11c0 2.800 1.8 5.300 4.600 6.700-.2.800-.7 2.600-.8 3-.1.500.2.500.4.400.2-.1 2.800-1.900 3.900-2.700.6.100 1.200.1 1.900.1 5.500 0 10-3.600 10-8S17.500 3 12 3z"/></symbol>
   <symbol id="i-paper" viewBox="0 0 184 184"><path fill="#f8f8f8" fill-rule="evenodd" d="M0 0H184V184H0Z M92 152.8 C50 122.9 22 96.9 22 67 C22 44.9 40.2 30.6 59.8 30.6 C73.8 30.6 85 37.1 92 48.8 C99 37.1 110.2 30.6 124.2 30.6 C143.8 30.6 162 44.9 162 67 C162 96.9 134 122.9 92 152.8 Z"/></symbol>
 </svg>
 
@@ -310,6 +339,18 @@
     <div class="greeting-msg" id="greeting"></div>
   </section>
 
+  <!-- 갤러리 (가로 슬라이드) -->
+  <section class="album reveal" id="albumSec">
+    <h2 class="sec-title">Album</h2>
+    <div class="album-view">
+      <div class="album-track" id="albumTrack" tabindex="0" role="group" aria-label="사진 갤러리. 좌우로 넘겨 보세요."></div>
+      <button class="album-nav prev" id="albumPrev" type="button" aria-label="이전 사진"><svg viewBox="0 0 14 24" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+      <button class="album-nav next" id="albumNext" type="button" aria-label="다음 사진"><svg viewBox="0 0 14 24" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+      <div class="album-hint" id="albumHint" aria-hidden="true"><svg viewBox="0 0 30 30"><use href="#i-swipe"/></svg><p>밀어서 더 많은<br>이미지 보기</p></div>
+    </div>
+    <div class="album-page" id="albumPage" aria-live="polite"></div>
+  </section>
+
   <!-- 프로필 -->
   <section class="profile reveal">
     <h2 class="sec-title">Profile</h2>
@@ -337,13 +378,6 @@
     </div>
     <div class="cal-grid" id="calGrid" role="img"></div>
     <p class="dday"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart" style="color:var(--main)"/></svg><span id="dday"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart" style="color:var(--main)"/></svg></p>
-  </section>
-
-  <!-- 갤러리 (사진이 있을 때만 보임) -->
-  <section class="gallery reveal" id="gallerySec" hidden>
-    <h2 class="sec-title">Gallery</h2>
-    <div class="gallery-grid" id="galleryGrid"></div>
-    <p class="slot-hint block" style="display:inline-block;margin-top:12px">갤러리: photos/gallery1.jpg ~ gallery12.jpg (넣은 만큼 표시)</p>
   </section>
 
   <!-- 오시는 길 -->
@@ -418,12 +452,13 @@ const INVITE = {
   profile: ['엄마 아빠에게 찾아온 가장 큰 선물,', '지안이가 첫 번째 생일을 맞았어요.'],
   timeline: [
     { title: '태어난 날', text: ['세상에 온 걸 환영해,', '우리의 작은 기적.'] },
+    { title: '50일', text: ['눈을 맞추고 웃어 주던', '작고 소중한 날들.'] },
     { title: '100일', text: ['하루하루 자라는 모습이', '신기하고 고마운 날들.'] },
-    { title: '첫 걸음', text: ['아장아장 내딛은 첫 발,', '온 가족이 박수쳤던 날.'] },
+    { title: '200일', text: ['부쩍 자란 모습에', '매일이 새로웠던 날들.'] },
     { title: '첫 생일', text: ['건강하게 자라줘서 고마워,', '첫 번째 생일을 축하해!'] },
   ],
   ending: '건강하게 잘 자랄게요.',
-  galleryMax: 12,
+  galleryMax: 60,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -557,20 +592,63 @@ const slotJobs = [...document.querySelectorAll('[data-photo]')].map(async (node)
   return [node.dataset.photo, src];
 });
 
-/* 갤러리: gallery1 부터 순서대로, 있는 사진만 */
+/* 갤러리: photos/gallery1, gallery2 ... 번호 순서대로 있는 만큼 모두 보여 줍니다. (번호는 빠짐없이 이어져야 해요) */
 const gallery = [];
 let lbIndex = 0;
-(async function loadGallery() {
-  const found = await Promise.all(Array.from({ length: INVITE.galleryMax }, (_, i) => findPhoto('gallery' + (i + 1))));
-  found.filter(Boolean).forEach((src) => gallery.push(src));
-  if (!gallery.length && !editMode) return;
-  $('gallerySec').hidden = false;
-  gallery.forEach((src, i) => {
-    const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', '사진 ' + (i + 1) + ' 크게 보기');
-    const im = el('img'); im.src = src; im.alt = INVITE.baby.nick + ' 사진 ' + (i + 1); im.loading = 'lazy';
-    b.appendChild(im); b.addEventListener('click', () => openLightbox(i));
-    $('galleryGrid').appendChild(b);
-  });
+async function findGallery() {
+  const found = [];
+  for (let start = 1; start <= INVITE.galleryMax; start += 4) {
+    const batch = await Promise.all([0, 1, 2, 3].map((k) => findPhoto('gallery' + (start + k))));
+    for (const src of batch) { if (!src) return found; found.push(src); }
+  }
+  return found;
+}
+(async function album() {
+  const track = $('albumTrack'), page = $('albumPage'), prev = $('albumPrev'), next = $('albumNext'), hint = $('albumHint');
+  (await findGallery()).forEach((src) => gallery.push(src));
+  const real = gallery.length > 0;
+  const count = real ? gallery.length : 3;
+  for (let i = 0; i < count; i++) {
+    let slide;
+    if (real) {
+      slide = el('button', 'album-slide'); slide.type = 'button'; slide.setAttribute('aria-label', '사진 ' + (i + 1) + ' 크게 보기');
+      const im = el('img'); im.src = gallery[i]; im.alt = INVITE.baby.nick + ' 사진 ' + (i + 1); im.draggable = false;
+      slide.appendChild(im); slide.addEventListener('click', () => openLightbox(i));
+    } else {
+      slide = el('div', 'album-slide empty slot-empty'); slide.innerHTML = icon('i-heart');
+      slide.appendChild(el('span', 'slot-hint', 'photos/gallery' + (i + 1) + '.jpg'));
+    }
+    track.appendChild(slide);
+  }
+  let index = 0, ticking = false;
+  function update() {
+    ticking = false;
+    index = Math.max(0, Math.min(count - 1, Math.round(track.scrollLeft / Math.max(1, track.clientWidth))));
+    page.textContent = (index + 1) + ' / ' + count;
+    prev.disabled = index === 0; next.disabled = index === count - 1;
+    if (index > 0) hint.classList.add('gone');
+  }
+  track.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  /* 화살표로 넘길 때: 처음엔 빠르게, 끝에서 부드럽게 멈추는 움직임 (손으로 밀 때는 브라우저 기본 스냅을 그대로 씁니다) */
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let sliding = false;
+  function slideTo(target) {
+    if (calm) { track.scrollLeft = target; return; }
+    const from = track.scrollLeft, dist = target - from, t0 = performance.now(), dur = 480;
+    if (!dist) return;
+    sliding = true; track.style.scrollSnapType = 'none';
+    requestAnimationFrame(function step(now) {
+      const t = Math.min(1, (now - t0) / dur);
+      track.scrollLeft = from + dist * (1 - Math.pow(1 - t, 3));
+      if (t < 1) requestAnimationFrame(step); else { track.style.scrollSnapType = ''; sliding = false; }
+    });
+  }
+  const go = (d) => { if (sliding) return; slideTo(Math.max(0, Math.min(count - 1, index + d)) * track.clientWidth); };
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  if (count < 2) { hint.classList.add('gone'); prev.hidden = true; next.hidden = true; }
+  update();
 })();
 function showLightbox() { $('lbImg').src = gallery[lbIndex]; $('lbCount').textContent = (lbIndex + 1) + ' / ' + gallery.length; }
 function openLightbox(i) { lbIndex = i; showLightbox(); $('lightbox').classList.add('open'); document.body.classList.add('locked'); }
