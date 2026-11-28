@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://xper100.github.io/lovejian/photos/share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Gaegu:wght@700&family=Playfair+Display&family=Walter+Turncoat&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Gaegu:wght@700&family=Playfair+Display&family=Schoolbell&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root {
@@ -23,7 +23,7 @@
     --font-body: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     --font-title: "Playfair Display", serif;
     --font-date: "Darumadrop One", "Pretendard Variable", sans-serif;
-    --font-chalk: "Walter Turncoat", "Gaegu", cursive;
+    --font-chalk: "Schoolbell", "Gaegu", cursive;
     --font-hand: "Gaegu", "Pretendard Variable", sans-serif;
   }
   * { box-sizing: border-box; }
@@ -46,7 +46,7 @@
   /* ---------- 시작 화면 ---------- */
   .intro {
     position: fixed; inset: 0; z-index: 50; overflow: hidden;
-    background: #f5f1dc radial-gradient(rgba(120, 105, 60, .06) 1px, transparent 1px) 0 0 / 5px 5px;
+    background: #f4f1dd radial-gradient(rgba(120, 105, 60, .05) 1px, transparent 1px) 0 0 / 5px 5px;
     transition: opacity .75s ease, visibility .75s;
   }
   .intro.done { opacity: 0; visibility: hidden; }
@@ -56,10 +56,11 @@
   .ip2 { top: 196px; margin-left: -86px; transform: rotate(-4.7deg); animation: ipIn2 1.5s cubic-bezier(.2, .8, .2, 1) both; }
   .ip-clip {
     position: absolute; left: 12px; top: 12px; width: 160px; height: 160px;
-    background: var(--main) center / cover no-repeat;
+    background: #e6b39b center / cover no-repeat;
     display: flex; align-items: center; justify-content: center; padding-bottom: 14px;
     color: #fff; font-family: var(--font-hand); font-weight: 700; font-size: 30px;
   }
+  .ip2 .ip-clip { background-color: #a3a98a; }
   .ip-clip.has-photo { color: transparent; }
   .ip-frame { position: absolute; inset: 0; width: 100%; height: 100%; }
   .intro-text { position: absolute; left: 0; right: 0; top: 392px; text-align: center; font-family: var(--font-title); font-size: 24px; line-height: 1.2; color: #353535; animation: fadeIn .6s 1.4s both; }
@@ -77,33 +78,27 @@
   @keyframes bob { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-7px) rotate(var(--r, 0deg)); } }
 
   /* ---------- 표지 ---------- */
-  .cover { position: relative; aspect-ratio: 380 / 620.34; overflow: hidden; color: #fff; background: radial-gradient(ellipse at 30% 18%, #2a3757 0%, #141c2f 58%, #0d1322 100%); }
+  .cover { position: relative; aspect-ratio: 380 / 620.34; overflow: hidden; color: #fff; background: #d8cdc1; }
   .cover-photo { position: absolute; inset: 0; background: center / cover no-repeat; opacity: 0; transition: opacity .8s; }
   .cover.has-photo .cover-photo { opacity: 1; }
   .cover-doodle { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .cover.has-photo .cover-doodle, .cover.has-photo .cover-sub { display: none; }
+  .cover.has-photo .cover-doodle { display: none; }
   .cover-title {
     position: absolute; left: 0; right: 0; top: 8.04%; height: 18.377%; margin: 0; z-index: 2;
     display: flex; flex-direction: column; justify-content: center;
-    font-family: var(--font-chalk); font-weight: 400; font-size: min(10.5vw, 40px); line-height: 1.4; letter-spacing: .02em;
-    -webkit-text-stroke: .9px #fff; filter: url(#chalk); animation: coverFloat 3.6s ease-in-out infinite;
+    font-family: var(--font-chalk); font-weight: 400; font-size: min(14vw, 53px); line-height: 1.06; letter-spacing: .01em;
+    filter: drop-shadow(0 1px 5px rgba(84, 62, 44, .28)); animation: coverFloat 3.6s ease-in-out infinite;
   }
-  .cover-sub { position: absolute; left: 0; right: 0; top: 29%; z-index: 2; font-family: var(--font-hand); font-weight: 700; font-size: min(5vw, 19px); line-height: 1.2; opacity: .9; }
-  .cover-info { position: absolute; left: 0; right: 0; top: 86.4%; z-index: 2; font-size: min(4.4vw, 16.72px); line-height: 1.409; }
+  .cover-title span { display: block; -webkit-text-stroke: 1.1px #fff; filter: url(#chalk-title); }
+  .cover-title span:first-child { transform: rotate(-3deg); }
+  .cover-title span:last-child { transform: rotate(-1.5deg); }
+  .cover-info { position: absolute; left: 0; right: 0; top: 86.4%; z-index: 2; font-size: min(4.4vw, 16.72px); line-height: 1.409; text-shadow: 0 1px 5px rgba(84, 62, 44, .3); }
   @keyframes coverFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
   /* ---------- 초대글 ---------- */
   .greeting { padding: 40px 16%; }
   .greeting .sec-title { display: inline-block; line-height: 30px; margin: 0 0 20px; }
   .greeting-msg p { font-size: 15px; line-height: 30px; }
-  .calls { padding: 40px 0; }
-  .call-box { display: flex; align-items: center; justify-content: center; height: 24px; margin: 0 0 20px; font-size: 15px; line-height: 22px; }
-  .call-dots { width: 15px; height: 15px; margin-left: 8px; color: #b9b9b9; }
-  .call-dots svg { display: block; width: 15px; height: 15px; }
-  .call-box a { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin: 0 -9px; }
-  .call-box a.tel { margin-left: 1px; }
-  .call-box a.sms { margin-left: 4px; }
-  .call-box a svg { width: 12px; height: 12px; }
 
   /* ---------- 프로필 ---------- */
   .profile { padding: 70px 5% 60px; display: flex; flex-direction: column; align-items: center; }
@@ -112,7 +107,7 @@
   .pf-card { width: 82%; margin-top: 36px; display: flex; flex-direction: column; align-items: center; color: var(--main); }
   .pf-photo { position: relative; width: 100%; padding: 8px; }
   .pf-photo::before { content: ""; position: absolute; inset: 0; border: 2px dashed var(--main); border-radius: 999px 999px 28px 28px; opacity: .55; }
-  .pf-frame { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 4; border-radius: 999px 999px 22px 22px; background: #f3f3f3 center / cover no-repeat; box-shadow: 0 6px 16px rgba(0, 0, 0, .08); overflow: hidden; color: #d5d8de; }
+  .pf-frame { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 4; border-radius: 999px 999px 22px 22px; background: #f1ebe4 center / cover no-repeat; box-shadow: 0 6px 16px rgba(0, 0, 0, .08); overflow: hidden; color: #e3cdbd; }
   .pf-frame svg { width: 40px; height: 40px; }
   .pf-frame.has-photo svg { display: none; }
   .pf-deco { position: absolute; z-index: 2; fill: var(--main); animation: bob 2.6s ease-in-out infinite; }
@@ -134,7 +129,9 @@
   .cal-grid { padding: 0 16%; display: grid; grid-template-columns: repeat(7, 1fr); }
   .cal-grid div { height: 50px; display: flex; align-items: center; justify-content: center; font-size: 15px; }
   .cal-grid .sun { color: #cd4747; }
-  .cal-grid .hit span { width: 36px; height: 36px; border-radius: 50%; background: var(--main); color: #fff; display: flex; align-items: center; justify-content: center; }
+  .cal-grid .hit { position: relative; color: #fff; }
+  .cal-grid .hit svg { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; fill: var(--main); }
+  .cal-grid .hit b { position: relative; font-weight: 500; }
   .dday { display: inline-flex; align-items: center; gap: 5px; margin-top: 40px; padding: 20px 0; font-size: 15px; line-height: 15px; }
   .dday svg { width: 15px; height: 15px; fill: var(--main); }
 
@@ -162,11 +159,6 @@
   .navi svg { width: 16px; height: 18px; }
   .map { display: block; width: 100%; height: 300px; border: 1px solid #ddd; background: var(--sub); }
   .map-detail { display: block; background: var(--main); color: #fff; font-size: 14px; line-height: 14px; padding: 15px 0; }
-  .routes { padding: 30px 10% 0; text-align: left; }
-  .route { display: flex; flex-direction: column; gap: 17.5px; padding-bottom: 29.75px; border-bottom: 1px solid #e4e4e4; }
-  .route-title { display: flex; align-items: center; gap: 6px; font-size: 15.75px; line-height: 15.75px; font-weight: 700; color: #333; }
-  .route-title svg { width: 18px; height: 18px; }
-  .route-desc { font-size: 15px; line-height: 23.8px; color: #727272; }
 
   /* ---------- 타임라인 ---------- */
   .timeline { padding: 70px 10%; display: flex; flex-direction: column; align-items: center; gap: 48px; }
@@ -180,7 +172,7 @@
   .tl-item.rev { flex-direction: row-reverse; }
   .tl-item::before { content: ""; position: absolute; left: 50%; top: 61px; width: 8px; height: 8px; border-radius: 50%; background: #e2e2e2; transform: translate(-4px, -4px); transition: background .3s; }
   .tl-item.active::before { background: var(--main); }
-  .tl-thumb { position: relative; width: 40.13%; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: #f3f3f3 center / cover no-repeat; display: flex; align-items: center; justify-content: center; color: #d5d8de; }
+  .tl-thumb { position: relative; width: 40.13%; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: #f1ebe4 center / cover no-repeat; display: flex; align-items: center; justify-content: center; color: #e3cdbd; }
   .tl-thumb svg { width: 26px; height: 26px; }
   .tl-thumb.has-photo svg { display: none; }
   .tl-content { width: 40.13%; display: flex; flex-direction: column; gap: 14px; text-align: left; }
@@ -188,43 +180,8 @@
   .tl-content h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 23.4px; color: var(--main); }
   .tl-content p { font-size: 14px; line-height: 23.8px; color: #6f6f6f; }
 
-  /* ---------- 참석 ---------- */
-  .attend { padding: 40px 16px; }
-  .attend .sec-title { margin-bottom: 10px; }
-  .attend .sub { display: block; font-size: 15px; line-height: 15px; color: #666; margin-bottom: 30px; }
-  .pill-btn { display: inline-flex; align-items: center; gap: 5px; border: 0; background: var(--sub); border-radius: 4px; padding: 10.76px 15px; font-size: 15px; line-height: 15px; font-weight: 500; color: #000; }
-  .pill-btn svg { width: 15px; height: 15px; }
-  .pop { position: fixed; inset: 0; z-index: 55; background: rgba(0, 0, 0, .5); display: none; justify-content: center; overflow-y: auto; }
-  .pop.open { display: flex; }
-  .pop-page { position: relative; width: 100%; max-width: 420px; min-width: 0; min-height: 100%; height: max-content; background: #fff; padding: 40px 20px 40px; text-align: left; }
-  .pop-close { position: absolute; right: 12px; top: 12px; width: 36px; height: 36px; border: 0; background: none; padding: 9px; }
-  .pop-close svg { width: 18px; height: 18px; display: block; }
-  .pop h3 { margin: 0; font-size: 18px; line-height: 18px; font-weight: 700; }
-  .pop .pop-sub { margin-top: 8px; font-size: 15px; line-height: 15px; color: #999; font-weight: 400; }
-  .side { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 20px; padding-bottom: 10px; border-bottom: 1px dashed #ddd; }
-  .choice { position: relative; display: block; }
-  .choice input { position: absolute; inset: 0; opacity: 0; margin: 0; }
-  .choice span { display: flex; align-items: center; justify-content: center; gap: 5px; border: 1px solid #ddd; border-radius: 4px; font-size: 15px; line-height: 15px; font-weight: 400; background: #fff; }
-  .choice svg { display: none; width: 12px; height: 12px; }
-  .choice input:checked + span svg { display: block; }
-  .choice input:focus-visible + span { outline: 2px solid #5b7bd5; outline-offset: 2px; }
-  .side .choice span { height: 40px; }
-  .side .choice input:checked + span { background: #a3bde2; border-color: #a3bde2; color: #fff; }
-  .rows { margin: 0; padding: 0; list-style: none; }
-  .rows li { display: grid; grid-template-columns: 100px minmax(0, 1fr); align-items: center; margin-top: 10px; min-height: 40px; }
-  .rows .left { text-align: center; font-size: 15px; font-weight: 400; }
-  .rows .right { display: flex; align-items: center; gap: 8px; font-size: 15px; min-width: 0; }
-  .rows .choice span { width: 100px; height: 32px; }
-  .rows .choice input:checked + span { background: #f1f1f1; border-color: #f1f1f1; color: #555; }
-  .rows input[type=text], .rows input[type=tel] { height: 40px; min-width: 0; border: 0; border-radius: 4px; background: #f5f5f5; padding: 0 10px; font: inherit; font-weight: 400; color: #000; }
-  .rows .wide { flex: 1; width: 0; }
-  .rows .tel input { flex: 1; width: 0; padding: 0 4px; text-align: center; }
-  .rows .count { width: 70px; text-align: center; }
-  .pop-submit { display: block; width: 100%; height: 45px; margin-top: 20px; border: 0; border-radius: 4px; background: #000; color: #fff; font-size: 15px; font-weight: 400; }
-  .pop-note { margin-top: 12px; font-size: 12px; line-height: 1.6; color: #999; font-weight: 400; text-align: center; }
-
   /* ---------- 마지막 인사, 공유 ---------- */
-  .ending { position: relative; margin-top: 70px; aspect-ratio: 380 / 556; overflow: hidden; background: #f7f7f7 center / cover no-repeat; color: #fff; }
+  .ending { position: relative; margin-top: 10px; aspect-ratio: 380 / 556; overflow: hidden; background: #f7f7f7 center / cover no-repeat; color: #fff; }
   .ending::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .2); }
   .ending-msg { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); font-size: 18px; line-height: 28.8px; letter-spacing: .4px; }
   .ending-names { position: absolute; left: 0; right: 0; bottom: 13%; font-size: 16px; line-height: 16px; }
@@ -265,18 +222,18 @@
     <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.8 3.1" result="mask"/>
     <feComposite in="rough" in2="mask" operator="in"/>
   </filter>
+  <filter id="chalk-title" x="-5%" y="-15%" width="110%" height="130%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="2" result="rough"/>
+    <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.9" result="mask"/>
+    <feComposite in="rough" in2="mask" operator="in"/>
+  </filter>
   <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21.4C5.4 16.3 2 12.6 2 8.6 2 5.5 4.4 3.2 7.3 3.2c1.9 0 3.6.9 4.7 2.5 1.1-1.6 2.8-2.5 4.7-2.5 2.9 0 5.3 2.3 5.3 5.4 0 4-3.4 7.7-10 12.8z"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.400 2.900 1.100-6.100-4.500-4.200 6.100-.8z"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M7.2 2.5c.5-.5 1.300-.5 1.800.1l2.600 3.300c.4.5.4 1.200 0 1.700L10 9.600c1.100 2 2.500 3.400 4.500 4.500l2-1.600c.5-.4 1.200-.4 1.700 0l3.300 2.600c.6.5.6 1.300.1 1.800l-1.900 1.900c-.9.9-2.200 1.200-3.400.8C10.700 17.800 6.300 13.400 4.500 7.800c-.4-1.200-.1-2.500.8-3.400z"/></symbol>
-  <symbol id="i-sms" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="5" fill="currentColor"/><path d="M6.5 9l5.500 4.200L17.500 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></symbol>
   <symbol id="i-navi" viewBox="0 0 16 18"><path d="M8 .8l6.500 3.700v8L8 17.200 1.500 12.500v-8z" fill="#3b78dc"/><path d="M5.2 11.200V8.600a1 1 0 0 1 1-1h3.100V5.900l2.600 2.500-2.600 2.500V9.200H6.800v2z" fill="#fff"/></symbol>
-  <symbol id="i-train" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M5.5 3h9A1.500 1.500 0 0 1 16 4.500v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8A1.500 1.500 0 0 1 5.500 3zM4 9h12M10 3v6M7 17l1-2.500M13 17l-1-2.500M7 11.800h.01M13 11.800h.01"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.300l3 3 6-6.300" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M10 14a4.200 4.200 0 0 0 6 0l3-3a4.200 4.200 0 0 0-6-6l-1 1M14 10a4.200 4.200 0 0 0-6 0l-3 3a4.200 4.200 0 0 0 6 6l1-1"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.600 2 11c0 2.800 1.800 5.300 4.600 6.700-.2.800-.7 2.600-.8 3-.1.500.2.500.4.400.2-.1 2.800-1.900 3.900-2.700.6.100 1.200.1 1.900.1 5.500 0 10-3.600 10-8S17.500 3 12 3z"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" d="M3 3l18 18M21 3L3 21"/></symbol>
-  <symbol id="i-paper" viewBox="0 0 184 184"><path fill="#fdfdfb" fill-rule="evenodd" d="M0 0H184V184H0Z M92 152.8 C50 122.9 22 96.9 22 67 C22 44.9 40.2 30.6 59.8 30.6 C73.8 30.6 85 37.1 92 48.8 C99 37.1 110.2 30.6 124.2 30.6 C143.8 30.6 162 44.9 162 67 C162 96.9 134 122.9 92 152.8 Z"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 184 184"><path fill="#f8f8f8" fill-rule="evenodd" d="M0 0H184V184H0Z M92 152.8 C50 122.9 22 96.9 22 67 C22 44.9 40.2 30.6 59.8 30.6 C73.8 30.6 85 37.1 92 48.8 C99 37.1 110.2 30.6 124.2 30.6 C143.8 30.6 162 44.9 162 67 C162 96.9 134 122.9 92 152.8 Z"/></symbol>
 </svg>
 
 <!-- 시작 화면 -->
@@ -299,31 +256,50 @@
   <!-- 표지 -->
   <header class="cover" id="cover" data-photo-host="main">
     <div class="cover-photo" data-photo="main"></div>
-    <svg class="cover-doodle" viewBox="0 0 400 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".88" filter="url(#chalk)">
-        <path d="M112 560 H288"/>
-        <rect x="130" y="492" width="140" height="68" rx="8"/>
-        <rect x="156" y="440" width="88" height="52" rx="8"/>
-        <path d="M130 514 q11.7 14 23.3 0 q11.7 14 23.3 0 q11.7 14 23.4 0 q11.7 14 23.3 0 q11.7 14 23.3 0 q11.7 14 23.4 0"/>
-        <path d="M156 458 q11 12 22 0 q11 12 22 0 q11 12 22 0 q11 12 22 0"/>
-        <path d="M200 440 V408"/>
-        <path d="M200 404 q-9 -12 0 -25 q9 13 0 25 z"/>
-        <ellipse cx="58" cy="398" rx="29" ry="37"/>
-        <path d="M58 435 l-5 8 h10 z M58 443 q-12 28 3 56 q12 26 -3 52"/>
-        <ellipse cx="344" cy="380" rx="27" ry="35"/>
-        <path d="M344 415 l-5 8 h10 z M344 423 q12 30 -2 58 q-12 26 4 54"/>
-        <ellipse cx="312" cy="446" rx="20" ry="26"/>
-        <path d="M312 472 l-4 7 h8 z M312 479 q-9 24 2 46"/>
-        <path d="M46 112 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 z"/>
-        <path d="M356 96 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5 z"/>
-        <path d="M96 330 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 z"/>
-        <path d="M300 322 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 z"/>
-        <path d="M356 590 q-9 -7 -9 -13 a5 5 0 0 1 9 -3 a5 5 0 0 1 9 3 q0 6 -9 13 z"/>
-        <path d="M40 606 q-8 -6 -8 -11 a4.5 4.5 0 0 1 8 -3 a4.5 4.5 0 0 1 8 3 q0 5 -8 11 z"/>
+    <svg class="cover-doodle" viewBox="0 0 380 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="c-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcd8d3"/><stop offset="1" stop-color="#e8dfd5"/></linearGradient>
+        <linearGradient id="c-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfbbab"/><stop offset="1" stop-color="#bda28e"/></linearGradient>
+        <radialGradient id="b-sage" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#bfc3a8"/><stop offset=".55" stop-color="#9aa083"/><stop offset="1" stop-color="#7f866a"/></radialGradient>
+        <radialGradient id="b-peach" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f6cfb9"/><stop offset=".55" stop-color="#e3a98a"/><stop offset="1" stop-color="#c98d70"/></radialGradient>
+        <radialGradient id="b-cream" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fcf7ee"/><stop offset=".55" stop-color="#ecdfca"/><stop offset="1" stop-color="#d2c0a6"/></radialGradient>
+        <radialGradient id="b-tan" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#eed7b9"/><stop offset=".55" stop-color="#d8b790"/><stop offset="1" stop-color="#bc9a74"/></radialGradient>
+        <radialGradient id="b-blue" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d6dfe9"/><stop offset=".55" stop-color="#b1bfcd"/><stop offset="1" stop-color="#93a3b3"/></radialGradient>
+        <radialGradient id="b-pearl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f0e9df"/><stop offset="1" stop-color="#d8cdbf"/></radialGradient>
+        <filter id="c-soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.3"/></filter>
+      </defs>
+      <rect width="380" height="430" fill="url(#c-wall)"/>
+      <rect y="420" width="380" height="200" fill="url(#c-floor)"/>
+      <g filter="url(#c-soft)">
+        <ellipse cx="226" cy="14" rx="34" ry="40" fill="url(#b-blue)"/>
+        <ellipse cx="290" cy="74" rx="42" ry="50" fill="url(#b-tan)"/>
+        <ellipse cx="345" cy="22" rx="44" ry="52" fill="url(#b-peach)"/>
+        <ellipse cx="378" cy="118" rx="34" ry="42" fill="url(#b-blue)"/>
+        <ellipse cx="134" cy="52" rx="48" ry="58" fill="url(#b-sage)"/>
+        <ellipse cx="42" cy="118" rx="44" ry="50" fill="url(#b-pearl)"/>
+        <ellipse cx="96" cy="182" rx="26" ry="30" fill="url(#b-peach)"/>
+        <ellipse cx="62" cy="252" rx="36" ry="40" fill="url(#b-cream)"/>
+        <ellipse cx="350" cy="250" rx="30" ry="36" fill="url(#b-cream)"/>
       </g>
+      <ellipse cx="6" cy="338" rx="50" ry="60" fill="url(#b-sage)"/>
+      <ellipse cx="368" cy="398" rx="42" ry="48" fill="url(#b-peach)"/>
+      <ellipse cx="30" cy="440" rx="46" ry="52" fill="url(#b-pearl)" opacity=".92"/>
+      <ellipse cx="386" cy="330" rx="30" ry="36" fill="url(#b-sage)"/>
+      <ellipse cx="22" cy="520" rx="56" ry="62" fill="url(#b-cream)"/>
+      <ellipse cx="4" cy="600" rx="44" ry="50" fill="url(#b-sage)"/>
+      <ellipse cx="128" cy="640" rx="74" ry="56" fill="url(#b-peach)"/>
+      <ellipse cx="190" cy="474" rx="100" ry="13" fill="#7b5e46" opacity=".16"/>
+      <ellipse cx="190" cy="464" rx="88" ry="10" fill="#f8f2ea" stroke="#cdb9a6" stroke-width="1"/>
+      <rect x="118" y="392" width="144" height="70" rx="12" fill="#fbf6ef" stroke="#d9c8b7" stroke-width="1"/>
+      <rect x="142" y="336" width="96" height="60" rx="12" fill="#fdfaf5" stroke="#d9c8b7" stroke-width="1"/>
+      <path d="M120 408 q11.7 16 23.3 0 q11.7 16 23.3 0 q11.7 16 23.4 0 q11.7 16 23.3 0 q11.7 16 23.3 0 q11.7 16 23.4 0" fill="none" stroke="#efc2ab" stroke-width="5" stroke-linecap="round"/>
+      <path d="M144 352 q11.5 14 23 0 q11.5 14 23 0 q11.5 14 23 0 q11.5 14 23 0" fill="none" stroke="#b7bd9f" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="140" cy="440" r="3.5" fill="#b1bfcd"/><circle cx="166" cy="446" r="3.5" fill="#e3a98a"/><circle cx="192" cy="440" r="3.5" fill="#9aa083"/><circle cx="218" cy="446" r="3.5" fill="#d8b790"/><circle cx="242" cy="440" r="3.5" fill="#e3a98a"/>
+      <circle cx="166" cy="380" r="3" fill="#e3a98a"/><circle cx="190" cy="384" r="3" fill="#b1bfcd"/><circle cx="214" cy="380" r="3" fill="#d8b790"/>
+      <rect x="186" y="304" width="8" height="34" rx="3" fill="#e8b8a2"/>
+      <path d="M190 300 q-8 -11 0 -23 q8 12 0 23 z" fill="#f4c983"/>
     </svg>
     <h1 class="cover-title"><span>FIRST</span><span>BIRTHDAY</span></h1>
-    <p class="cover-sub" id="coverSub"></p>
     <p class="cover-info"><span id="coverDate"></span><br><span id="coverVenue"></span></p>
     <span class="slot-hint">표지 사진: photos/main.jpg</span>
   </header>
@@ -333,7 +309,6 @@
     <h2 class="sec-title">Invitation</h2>
     <div class="greeting-msg" id="greeting"></div>
   </section>
-  <section class="calls reveal" id="calls"></section>
 
   <!-- 프로필 -->
   <section class="profile reveal">
@@ -380,12 +355,6 @@
     <a class="navi" id="naviKakao" target="_blank" rel="noopener"><svg viewBox="0 0 16 18" aria-hidden="true"><use href="#i-navi"/></svg><span>Kakao<b>navi</b></span></a>
     <iframe class="map" id="map" title="행사장 지도" loading="lazy"></iframe>
     <a class="map-detail" id="mapMore" target="_blank" rel="noopener">지도를 자세히 보려면 여기를 눌러주세요</a>
-    <div class="routes">
-      <div class="route">
-        <p class="route-title"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-train"/></svg>지하철</p>
-        <p class="route-desc" id="subway"></p>
-      </div>
-    </div>
   </section>
 
   <!-- 타임라인 -->
@@ -394,13 +363,6 @@
     <div class="tl-list" id="timeline">
       <svg class="tl-heart" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart" style="color:var(--main)"/></svg>
     </div>
-  </section>
-
-  <!-- 참석 여부 -->
-  <section class="attend reveal">
-    <h2 class="sec-title">Attend</h2>
-    <span class="sub">참석 여부를 체크해주세요</span>
-    <button class="pill-btn" id="attendOpen" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>참석 여부 체크하기</button>
   </section>
 
   <!-- 마지막 인사 -->
@@ -415,38 +377,6 @@
   </div>
   <div class="foot"></div>
 </main>
-
-<!-- 참석 여부 입력 -->
-<div class="pop" id="attendPop">
-  <form class="pop-page" id="attendForm" role="dialog" aria-modal="true" aria-labelledby="popTitle">
-    <button class="pop-close" type="button" id="popClose" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
-    <h3 id="popTitle">참석여부</h3>
-    <p class="pop-sub">참석여부를 체크해주세요!</p>
-    <div class="side">
-      <label class="choice"><input type="radio" name="aSide" value="dad" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart" style="color:#f9c6dc"/></svg>아빠측</span></label>
-      <label class="choice"><input type="radio" name="aSide" value="mom"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart" style="color:#f9c6dc"/></svg>엄마측</span></label>
-    </div>
-    <ul class="rows">
-      <li><div class="left">참석여부</div><div class="right">
-        <label class="choice"><input type="radio" name="aAttend" value="참석" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check" style="color:#333"/></svg>참석</span></label>
-        <label class="choice"><input type="radio" name="aAttend" value="불참석"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check" style="color:#333"/></svg>불참석</span></label>
-      </div></li>
-      <li><label class="left" for="aName">성함</label><div class="right"><input class="wide" id="aName" type="text" maxlength="20" autocomplete="name" required></div></li>
-      <li><div class="left">전화번호</div><div class="right tel">
-        <input id="aTel1" type="tel" inputmode="numeric" maxlength="3" aria-label="전화번호 앞자리"><span>-</span>
-        <input id="aTel2" type="tel" inputmode="numeric" maxlength="4" aria-label="전화번호 가운데 자리"><span>-</span>
-        <input id="aTel3" type="tel" inputmode="numeric" maxlength="4" aria-label="전화번호 끝자리">
-      </div></li>
-      <li><div class="left">식사예정</div><div class="right">
-        <label class="choice"><input type="radio" name="aFood" value="예정" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check" style="color:#333"/></svg>예정</span></label>
-        <label class="choice"><input type="radio" name="aFood" value="미예정"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check" style="color:#333"/></svg>미예정</span></label>
-      </div></li>
-      <li><label class="left" for="aCount">본인포함 총</label><div class="right"><input class="count" id="aCount" type="tel" inputmode="numeric" maxlength="2"> 명</div></li>
-    </ul>
-    <button class="pop-submit" type="submit">참석여부 등록하기</button>
-    <p class="pop-note">버튼을 누르면 문자 앱이 열리고, 작성한 내용이 채워진 문자를 보내실 수 있어요.</p>
-  </form>
-</div>
 
 <!-- 갤러리 크게 보기 -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
@@ -468,8 +398,8 @@
    ===================================================================== */
 const INVITE = {
   baby: { fullName: '박지안', nick: '지안이' },
-  dad: { name: '박주윤', phone: '010-9526-5802' },
-  mom: { name: '윤소영', phone: '010-3332-2418' },
+  dad: { name: '박주윤' },
+  mom: { name: '윤소영' },
   event: { date: '2026-12-26', hour: 11, minute: 0 },
   venue: {
     name: '더 이터리 포포인츠 바이 쉐라톤 수원 16층',
@@ -478,7 +408,6 @@ const INVITE = {
     mapName: '포포인츠 바이 쉐라톤 수원',
     lat: 37.2622132277297,
     lng: 127.035589842413,
-    subway: '수인분당선 수원시청역 10번출구에서 370m',
   },
   greeting: [
     '지안이가 세상에 온 지 어느덧 1년이 되었습니다.',
@@ -502,8 +431,6 @@ const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls)
 const icon = (id) => '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#' + id + '"/></svg>';
 const lines = (host, arr) => arr.forEach((t) => host.appendChild(el('p', '', t)));
 const digits = (s) => s.replace(/\D/g, '');
-const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-const smsLink = (phone, body) => 'sms:' + digits(phone) + (body ? (isIOS ? '&' : '?') + 'body=' + encodeURIComponent(body) : '');
 
 /* 본인 확인용 화면: 내 컴퓨터에서 열었거나 주소 끝에 ?edit=1 을 붙였을 때 사진 칸 안내를 보여 줍니다. */
 const params = new URLSearchParams(location.search);
@@ -519,21 +446,11 @@ const ampm = INVITE.event.hour < 12 ? '오전' : '오후';
 const h12 = INVITE.event.hour % 12 || 12;
 const timeText = ampm + ' ' + h12 + '시' + (INVITE.event.minute ? ' ' + INVITE.event.minute + '분' : '');
 
-$('coverSub').textContent = INVITE.baby.nick + '의 첫 번째 생일';
 $('coverDate').textContent = Y + '년 ' + M + '월 ' + D + '일 ' + DOW[eventDay.getDay()] + '요일 ' + timeText;
 $('coverVenue').textContent = INVITE.venue.name;
 
-/* ---------- 초대글, 부모님 연락처 ---------- */
+/* ---------- 초대글 ---------- */
 lines($('greeting'), INVITE.greeting);
-[['아빠', INVITE.dad], ['엄마', INVITE.mom]].forEach(([role, p]) => {
-  const row = el('div', 'call-box');
-  row.appendChild(el('span', '', p.name));
-  const dots = el('span', 'call-dots'); dots.innerHTML = icon('i-dots');
-  const call = el('a', 'tel'); call.href = 'tel:' + digits(p.phone); call.setAttribute('aria-label', role + ' ' + p.name + '에게 전화하기'); call.innerHTML = icon('i-phone');
-  const sms = el('a', 'sms'); sms.href = smsLink(p.phone); sms.setAttribute('aria-label', role + ' ' + p.name + '에게 문자 보내기'); sms.innerHTML = icon('i-sms');
-  row.append(dots, call, sms);
-  $('calls').appendChild(row);
-});
 
 /* ---------- 프로필 ---------- */
 $('babyName').textContent = INVITE.baby.fullName;
@@ -542,6 +459,7 @@ lines($('profileText'), INVITE.profile);
 /* ---------- 달력, D-day ---------- */
 $('calDate').textContent = M + '/' + D;
 $('calTime').textContent = DOW[eventDay.getDay()] + '요일 ' + timeText;
+const FLOWER = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="11.5" r="9"/><circle cx="34.8" cy="17.75" r="9"/><circle cx="34.8" cy="30.25" r="9"/><circle cx="24" cy="36.5" r="9"/><circle cx="13.2" cy="30.25" r="9"/><circle cx="13.2" cy="17.75" r="9"/><circle cx="24" cy="24" r="11"/></svg>';
 (function calendar() {
   const grid = $('calGrid');
   grid.setAttribute('aria-label', Y + '년 ' + M + '월 달력, ' + D + '일 ' + DOW[eventDay.getDay()] + '요일');
@@ -550,7 +468,7 @@ $('calTime').textContent = DOW[eventDay.getDay()] + '요일 ' + timeText;
   for (let i = 0; i < first; i++) grid.appendChild(el('div'));
   for (let d = 1; d <= last; d++) {
     const cell = el('div', (first + d - 1) % 7 === 0 ? 'sun' : '');
-    if (d === D) { cell.className = 'hit'; cell.appendChild(el('span', '', d)); } else cell.textContent = d;
+    if (d === D) { cell.className = 'hit'; cell.innerHTML = FLOWER; cell.appendChild(el('b', '', d)); } else cell.textContent = d;
     grid.appendChild(cell);
   }
 })();
@@ -571,7 +489,6 @@ $('calTime').textContent = DOW[eventDay.getDay()] + '요일 ' + timeText;
   $('venueAddr').textContent = v.address;
   $('venueTel').textContent = v.phone;
   $('venueTel').href = 'tel:' + digits(v.phone);
-  $('subway').textContent = v.subway;
   const n = encodeURIComponent(v.mapName);
   $('naviKakao').href = 'https://map.kakao.com/link/to/' + n + ',' + v.lat + ',' + v.lng;
   $('naviKakao').setAttribute('aria-label', '카카오맵으로 길찾기');
@@ -681,28 +598,7 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.reveal').forEach((n) => io.observe(n));
 } else document.querySelectorAll('.reveal').forEach((n) => n.classList.add('in'));
 
-/* ---------- 참석 여부 (문자로 전달) ---------- */
-const openPop = () => { $('attendPop').classList.add('open'); document.body.classList.add('locked'); $('aName').focus(); };
-const closePop = () => { $('attendPop').classList.remove('open'); document.body.classList.remove('locked'); };
-$('attendOpen').addEventListener('click', openPop);
-$('popClose').addEventListener('click', closePop);
-$('attendPop').addEventListener('click', (e) => { if (e.target.id === 'attendPop') closePop(); });
-[['aTel1', 'aTel2', 3], ['aTel2', 'aTel3', 4]].forEach(([from, to, len]) => $(from).addEventListener('input', () => { if ($(from).value.length >= len) $(to).focus(); }));
-function attendMessage(f) {
-  const tel = [$('aTel1').value, $('aTel2').value, $('aTel3').value].map((v) => v.trim()).filter(Boolean).join('-');
-  const parts = ['[' + INVITE.baby.nick + ' 첫돌 참석여부] ' + $('aName').value.trim(), f.aAttend.value];
-  if (f.aAttend.value === '참석') { parts.push('식사 ' + f.aFood.value); if ($('aCount').value.trim()) parts.push('총 ' + $('aCount').value.trim() + '명'); }
-  if (tel) parts.push(tel);
-  return parts.join(' / ');
-}
-$('attendForm').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const f = e.target;
-  const to = f.aSide.value === 'mom' ? INVITE.mom : INVITE.dad;
-  location.href = smsLink(to.phone, attendMessage(f));
-  closePop();
-});
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closePop(); closeLightbox(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
 /* ---------- 공유 ---------- */
 let toastTimer;
@@ -710,8 +606,14 @@ function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add
 const shareUrl = () => location.origin + location.pathname;
 async function copyUrl() {
   const url = shareUrl();
-  try { await navigator.clipboard.writeText(url); }
-  catch (err) { const ta = el('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  let ok = false;
+  try {
+    await Promise.race([
+      navigator.clipboard.writeText(url).then(() => { ok = true; }),
+      new Promise((resolve) => setTimeout(resolve, 700)),
+    ]);
+  } catch (err) { /* 아래 방식으로 다시 시도 */ }
+  if (!ok) { const ta = el('textarea'); ta.value = url; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (err) { /* 무시 */ } ta.remove(); }
   toast('초대장 주소를 복사했어요');
 }
 $('copyBtn').addEventListener('click', copyUrl);
