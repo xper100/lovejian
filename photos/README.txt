@@ -9,11 +9,12 @@
   intro1     시작 화면 하트 사진 1 (정사각형 권장)
   intro2     시작 화면 하트 사진 2 (정사각형 권장)
   profile    아이 프로필 사진 (세로 3:4 권장)
-  gallery1 ~ gallery12   갤러리 사진 (1번부터 순서대로, 있는 만큼만)
+  gallery1, gallery2, ...   갤러리 사진 (가로 슬라이드. 1번부터 번호를 빠짐없이 이어서, 넣은 만큼 모두 표시)
   timeline1  타임라인 "태어난 날" 사진
-  timeline2  타임라인 "100일" 사진
-  timeline3  타임라인 "첫 걸음" 사진
-  timeline4  타임라인 "첫 생일" 사진
+  timeline2  타임라인 "50일" 사진
+  timeline3  타임라인 "100일" 사진
+  timeline4  타임라인 "200일" 사진
+  timeline5  타임라인 "첫 생일" 사진
   ending     마지막 인사 배경 사진
   share      카카오톡/문자 링크 미리보기 썸네일 (가로 2:1 권장, jpg)
 
