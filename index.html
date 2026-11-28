@@ -218,13 +218,11 @@
 
   /* ---------- 마지막 인사, 공유 ---------- */
   .ending { position: relative; margin-top: 10px; aspect-ratio: 380 / 556; overflow: hidden; background: linear-gradient(#dccfc2, #c5b09f) center / cover no-repeat; color: #fff; }
-  /* 사진이 들어가면 얼굴을 가리지 않도록 글자를 위쪽 여백으로 올립니다. */
+  /* 인사말과 부모님 이름은 항상 위쪽 가운데에 둡니다. */
   .ending.has-photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(52, 36, 74, .30) 0%, rgba(52, 36, 74, 0) 30%); }
-  .ending.has-photo .ending-msg { top: 8.5%; transform: none; }
-  .ending.has-photo .ending-names { top: 15.5%; bottom: auto; }
-  .ending-msg, .ending-names { text-shadow: 0 1px 5px rgba(84, 62, 44, .25); }
-  .ending-msg { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); font-size: 18px; line-height: 28.8px; letter-spacing: .4px; }
-  .ending-names { position: absolute; left: 0; right: 0; bottom: 13%; font-size: 16px; line-height: 16px; }
+  .ending-text { position: absolute; left: 0; right: 0; top: 8.5%; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0 20px; text-align: center; text-shadow: 0 1px 5px rgba(84, 62, 44, .25); }
+  .ending-msg { font-size: 18px; line-height: 28.8px; letter-spacing: .4px; }
+  .ending-names { font-size: 16px; line-height: 16px; }
   .share { width: 90%; margin: 30px auto 0; border-top: 1px solid #ddd; padding: 20px 0 10px; }
   .share button { display: flex; align-items: center; gap: 6px; margin: 0 auto; padding: 10px 14px; border: 0; background: none; font-size: 15px; line-height: 15px; font-weight: 500; color: #000; }
   .share button + button { margin-top: 10px; }
@@ -441,8 +439,10 @@
 
   <!-- 마지막 인사 -->
   <section class="ending" data-photo="ending">
-    <p class="ending-msg" id="endingMsg"></p>
-    <p class="ending-names" id="endingNames"></p>
+    <div class="ending-text">
+      <p class="ending-msg" id="endingMsg"></p>
+      <p class="ending-names" id="endingNames"></p>
+    </div>
     <span class="slot-hint">엔딩 배경: photos/ending.jpg</span>
   </section>
   <div class="share">
@@ -490,7 +490,7 @@ const INVITE = {
     '작은 자리를 마련했습니다.',
     '함께하셔서 지안이의 첫 생일을 축하해 주세요.',
   ],
-  profile: ['2025년 12월 27일 토요일 오전 7시 6분.', '3.71kg, 52cm로 찾아와준 예쁜 공주님 지안이가 첫 번째 생일을 맞았어요.'],
+  profile: ['2025년 12월 27일 토요일 오전 7시 6분.', '3.71kg, 52cm로 건강하게 찾아와준 예쁜 공주님 지안이가 첫 번째 생일을 맞았어요.'],
   timeline: [
     { title: '태어난 날', text: ['세상에 온 걸 환영해,', '우리의 작은 기적.'] },
     { title: '50일', text: ['눈을 맞추고 웃어 주던', '작고 소중한 날들.'] },
