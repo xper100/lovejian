@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f2f4f7">
+<title>지안이의 첫 번째 생일에 초대합니다</title>
+<meta name="description" content="12월 26일(토) 오전 11시, 더 이터리 포포인츠 바이 쉐라톤 수원 16층">
+<meta property="og:type" content="website">
+<meta property="og:title" content="지안이의 첫 번째 생일에 초대합니다">
+<meta property="og:description" content="12월 26일(토) 오전 11시, 더 이터리 포포인츠 바이 쉐라톤 수원 16층">
+<meta property="og:url" content="https://xper100.github.io/lovejian/">
+<meta property="og:image" content="https://xper100.github.io/lovejian/photos/share.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Gaegu:wght@700&family=Playfair+Display&family=Walter+Turncoat&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --main: #141c2f;
+    --sub: #f2f4f7;
+    --font-body: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --font-title: "Playfair Display", serif;
+    --font-date: "Darumadrop One", "Pretendard Variable", sans-serif;
+    --font-chalk: "Walter Turncoat", "Gaegu", cursive;
+    --font-hand: "Gaegu", "Pretendard Variable", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--sub); color: #000;
+    font-family: var(--font-body); font-weight: 500; font-size: 15px; line-height: 15px;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  body.locked { overflow: hidden; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  p { margin: 0; }
+  :focus-visible { outline: 2px solid #5b7bd5; outline-offset: 2px; }
+  .card { max-width: 380px; margin: 0 auto; background: #fff; overflow: hidden; text-align: center; }
+  .sec-title { font-family: var(--font-title); font-weight: 400; font-size: 22px; line-height: 22px; letter-spacing: .88px; color: var(--main); margin: 0 0 30px; }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- 시작 화면 ---------- */
+  .intro {
+    position: fixed; inset: 0; z-index: 50; overflow: hidden;
+    background: #f5f1dc radial-gradient(rgba(120, 105, 60, .06) 1px, transparent 1px) 0 0 / 5px 5px;
+    transition: opacity .75s ease, visibility .75s;
+  }
+  .intro.done { opacity: 0; visibility: hidden; }
+  .intro-stage { position: absolute; left: 0; right: 0; top: 55%; height: 450px; transform: translateY(-50%); }
+  .ip { position: absolute; left: 50%; width: 184px; height: 184px; filter: drop-shadow(0 3px 8px rgba(80, 70, 30, .16)); }
+  .ip1 { top: 0; margin-left: -100px; transform: rotate(4.7deg); animation: ipIn1 1.5s cubic-bezier(.2, .8, .2, 1) both; }
+  .ip2 { top: 196px; margin-left: -86px; transform: rotate(-4.7deg); animation: ipIn2 1.5s cubic-bezier(.2, .8, .2, 1) both; }
+  .ip-clip {
+    position: absolute; left: 12px; top: 12px; width: 160px; height: 160px;
+    background: var(--main) center / cover no-repeat;
+    display: flex; align-items: center; justify-content: center; padding-bottom: 14px;
+    color: #fff; font-family: var(--font-hand); font-weight: 700; font-size: 30px;
+  }
+  .ip-clip.has-photo { color: transparent; }
+  .ip-frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .intro-text { position: absolute; left: 0; right: 0; top: 392px; text-align: center; font-family: var(--font-title); font-size: 24px; line-height: 1.2; color: #353535; animation: fadeIn .6s 1.4s both; }
+  .ih { position: absolute; left: 50%; color: #fff; filter: drop-shadow(0 1px 2px rgba(80, 70, 30, .12)); animation: fadeIn .4s 1.2s both, bob 2.8s ease-in-out 1.2s infinite; }
+  .ih svg { display: block; width: 100%; height: 100%; }
+  .ih-1 { width: 36px; height: 36px; margin-left: 75px; top: -91px; --r: -21deg; }
+  .ih-2 { width: 42px; height: 42px; margin-left: -180px; top: 160px; --r: -19deg; animation-delay: 1.3s, 1.6s; }
+  .ih-3 { width: 44px; height: 44px; margin-left: 118px; top: -47px; --r: 27deg; animation-delay: 1.4s, 2s; }
+  .ih-4 { width: 32px; height: 32px; margin-left: -176px; top: -72px; --r: -16deg; animation-delay: 1.5s, 1.4s; }
+  .ih-5 { width: 40px; height: 40px; margin-left: -193px; top: 300px; --r: -10deg; animation-delay: 1.6s, 2.2s; }
+  .ih-6 { width: 30px; height: 30px; margin-left: 146px; top: 336px; --r: 24deg; animation-delay: 1.7s, 1.8s; }
+  @keyframes ipIn1 { from { opacity: 0; transform: translate(-40px, -30px) rotate(-8deg); } to { opacity: 1; transform: rotate(4.7deg); } }
+  @keyframes ipIn2 { from { opacity: 0; transform: translate(40px, 30px) rotate(8deg); } to { opacity: 1; transform: rotate(-4.7deg); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-7px) rotate(var(--r, 0deg)); } }
+
+  /* ---------- 표지 ---------- */
+  .cover { position: relative; aspect-ratio: 380 / 620.34; overflow: hidden; color: #fff; background: radial-gradient(ellipse at 30% 18%, #2a3757 0%, #141c2f 58%, #0d1322 100%); }
+  .cover-photo { position: absolute; inset: 0; background: center / cover no-repeat; opacity: 0; transition: opacity .8s; }
+  .cover.has-photo .cover-photo { opacity: 1; }
+  .cover-doodle { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cover.has-photo .cover-doodle, .cover.has-photo .cover-sub { display: none; }
+  .cover-title {
+    position: absolute; left: 0; right: 0; top: 8.04%; height: 18.377%; margin: 0; z-index: 2;
+    display: flex; flex-direction: column; justify-content: center;
+    font-family: var(--font-chalk); font-weight: 400; font-size: min(10.5vw, 40px); line-height: 1.4; letter-spacing: .02em;
+    -webkit-text-stroke: .9px #fff; filter: url(#chalk); animation: coverFloat 3.6s ease-in-out infinite;
+  }
+  .cover-sub { position: absolute; left: 0; right: 0; top: 29%; z-index: 2; font-family: var(--font-hand); font-weight: 700; font-size: min(5vw, 19px); line-height: 1.2; opacity: .9; }
+  .cover-info { position: absolute; left: 0; right: 0; top: 86.4%; z-index: 2; font-size: min(4.4vw, 16.72px); line-height: 1.409; }
+  @keyframes coverFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  /* ---------- 초대글 ---------- */
+  .greeting { padding: 40px 16%; }
+  .greeting .sec-title { display: inline-block; line-height: 30px; margin: 0 0 20px; }
+  .greeting-msg p { font-size: 15px; line-height: 30px; }
+  .calls { padding: 40px 0; }
+  .call-box { display: flex; align-items: center; justify-content: center; height: 24px; margin: 0 0 20px; font-size: 15px; line-height: 22px; }
+  .call-dots { width: 15px; height: 15px; margin-left: 8px; color: #b9b9b9; }
+  .call-dots svg { display: block; width: 15px; height: 15px; }
+  .call-box a { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin: 0 -9px; }
+  .call-box a.tel { margin-left: 1px; }
+  .call-box a.sms { margin-left: 4px; }
+  .call-box a svg { width: 12px; height: 12px; }
+
+  /* ---------- 프로필 ---------- */
+  .profile { padding: 70px 5% 60px; display: flex; flex-direction: column; align-items: center; }
+  .profile .sec-title { margin: 0 0 30px; }
+  .pf-sub { margin-top: 10px; font-size: 13px; line-height: 13px; letter-spacing: .26px; color: #8d8d8d; }
+  .pf-card { width: 82%; margin-top: 36px; display: flex; flex-direction: column; align-items: center; color: var(--main); }
+  .pf-photo { position: relative; width: 100%; padding: 8px; }
+  .pf-photo::before { content: ""; position: absolute; inset: 0; border: 2px dashed var(--main); border-radius: 999px 999px 28px 28px; opacity: .55; }
+  .pf-frame { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 4; border-radius: 999px 999px 22px 22px; background: #f3f3f3 center / cover no-repeat; box-shadow: 0 6px 16px rgba(0, 0, 0, .08); overflow: hidden; color: #d5d8de; }
+  .pf-frame svg { width: 40px; height: 40px; }
+  .pf-frame.has-photo svg { display: none; }
+  .pf-deco { position: absolute; z-index: 2; fill: var(--main); animation: bob 2.6s ease-in-out infinite; }
+  .pf-heart { width: 22%; top: 6%; right: -6%; --r: 14deg; }
+  .pf-star { width: 17%; left: -6%; bottom: 10%; opacity: .75; animation-delay: -.9s; }
+  .pf-dot { width: 7%; left: -2%; top: 30%; opacity: .4; animation-delay: -1.7s; }
+  .pf-name { margin-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .pf-tag { background: var(--main); color: #fff; border-radius: 999px; padding: 3px 12px; font-size: 11px; line-height: 17.6px; letter-spacing: .66px; }
+  .pf-name strong { font-size: 18px; font-weight: 700; line-height: 18px; letter-spacing: .36px; color: #333; }
+  .pf-bio { position: relative; width: 100%; margin-top: 24px; padding: 12px 14px; background: #eaebec; border-radius: 16px; }
+  .pf-bio::before { content: ""; position: absolute; left: 50%; top: -7px; width: 14px; height: 14px; margin-left: -7px; background: #eaebec; border-radius: 3px; transform: rotate(45deg); }
+  .pf-bio p { position: relative; font-size: 13px; line-height: 22.1px; color: #555; }
+
+  /* ---------- 달력 ---------- */
+  .calendar { padding: 40px 0 0; }
+  .cal-head { display: flex; flex-direction: column; align-items: center; gap: 22px; margin-bottom: 30px; }
+  .cal-date { font-family: var(--font-date); font-size: 60px; line-height: 60px; color: var(--main); }
+  .cal-time { font-size: 17px; line-height: 17px; color: #555; }
+  .cal-grid { padding: 0 16%; display: grid; grid-template-columns: repeat(7, 1fr); }
+  .cal-grid div { height: 50px; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .cal-grid .sun { color: #cd4747; }
+  .cal-grid .hit span { width: 36px; height: 36px; border-radius: 50%; background: var(--main); color: #fff; display: flex; align-items: center; justify-content: center; }
+  .dday { display: inline-flex; align-items: center; gap: 5px; margin-top: 40px; padding: 20px 0; font-size: 15px; line-height: 15px; }
+  .dday svg { width: 15px; height: 15px; fill: var(--main); }
+
+  /* ---------- 갤러리 ---------- */
+  .gallery { padding: 40px 16px; }
+  .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .gallery-grid button { padding: 0; border: 0; background: #f3f3f3; aspect-ratio: 1; overflow: hidden; display: block; }
+  .gallery-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(10, 13, 22, .94); display: none; align-items: center; justify-content: center; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 86vh; object-fit: contain; }
+  .lb-btn { position: absolute; border: 0; background: rgba(255, 255, 255, .12); color: #fff; width: 44px; height: 44px; border-radius: 50%; font-size: 22px; line-height: 1; }
+  .lb-close { top: 16px; right: 16px; }
+  .lb-prev { left: 10px; top: 50%; margin-top: -22px; }
+  .lb-next { right: 10px; top: 50%; margin-top: -22px; }
+  .lb-count { position: absolute; bottom: 20px; left: 0; right: 0; text-align: center; color: rgba(255, 255, 255, .7); font-size: 14px; }
+
+  /* ---------- 오시는 길 ---------- */
+  .location { padding: 40px 0; }
+  .map-hall { font-size: 20px; line-height: 30px; color: #333; margin-bottom: 10px; padding: 0 12px; }
+  .map-ad { font-size: 15px; line-height: 15px; margin-bottom: 10px; }
+  .map-call { display: block; font-size: 15px; line-height: 15px; margin-bottom: 20px; }
+  .navi { display: inline-flex; align-items: center; gap: 5px; height: 33px; margin-bottom: 10px; padding: 0 11px; border: 1px solid #ddd; border-radius: 25px; font-size: 11px; line-height: 11px; }
+  .navi b { font-size: 12px; font-weight: 700; }
+  .navi svg { width: 16px; height: 18px; }
+  .map { display: block; width: 100%; height: 300px; border: 1px solid #ddd; background: var(--sub); }
+  .map-detail { display: block; background: var(--main); color: #fff; font-size: 14px; line-height: 14px; padding: 15px 0; }
+  .routes { padding: 30px 10% 0; text-align: left; }
+  .route { display: flex; flex-direction: column; gap: 17.5px; padding-bottom: 29.75px; border-bottom: 1px solid #e4e4e4; }
+  .route-title { display: flex; align-items: center; gap: 6px; font-size: 15.75px; line-height: 15.75px; font-weight: 700; color: #333; }
+  .route-title svg { width: 18px; height: 18px; }
+  .route-desc { font-size: 15px; line-height: 23.8px; color: #727272; }
+
+  /* ---------- 타임라인 ---------- */
+  .timeline { padding: 70px 10%; display: flex; flex-direction: column; align-items: center; gap: 48px; }
+  .tl-list { --p: 0; position: relative; width: 100%; display: flex; flex-direction: column; gap: 32px; }
+  .tl-list::before {
+    content: ""; position: absolute; left: 50%; top: 61px; bottom: 61px; width: 1px; transform: translateX(-.5px);
+    background: linear-gradient(var(--main) 0, var(--main) calc(var(--p) * 100%), #e2e2e2 calc(var(--p) * 100%), #e2e2e2 100%);
+  }
+  .tl-heart { position: absolute; left: 50%; top: calc(45px + (100% - 122px) * var(--p)); width: 32px; height: 32px; transform: translateX(-16px); z-index: 1; fill: var(--main); }
+  .tl-item { position: relative; display: flex; justify-content: space-between; align-items: center; min-height: 122px; }
+  .tl-item.rev { flex-direction: row-reverse; }
+  .tl-item::before { content: ""; position: absolute; left: 50%; top: 61px; width: 8px; height: 8px; border-radius: 50%; background: #e2e2e2; transform: translate(-4px, -4px); transition: background .3s; }
+  .tl-item.active::before { background: var(--main); }
+  .tl-thumb { position: relative; width: 40.13%; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: #f3f3f3 center / cover no-repeat; display: flex; align-items: center; justify-content: center; color: #d5d8de; }
+  .tl-thumb svg { width: 26px; height: 26px; }
+  .tl-thumb.has-photo svg { display: none; }
+  .tl-content { width: 40.13%; display: flex; flex-direction: column; gap: 14px; text-align: left; }
+  .tl-item.rev .tl-content { text-align: right; }
+  .tl-content h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 23.4px; color: var(--main); }
+  .tl-content p { font-size: 14px; line-height: 23.8px; color: #6f6f6f; }
+
+  /* ---------- 참석 ---------- */
+  .attend { padding: 40px 16px; }
+  .attend .sec-title { margin-bottom: 10px; }
+  .attend .sub { display: block; font-size: 15px; line-height: 15px; color: #666; margin-bottom: 30px; }
+  .pill-btn { display: inline-flex; align-items: center; gap: 5px; border: 0; background: var(--sub); border-radius: 4px; padding: 10.76px 15px; font-size: 15px; line-height: 15px; font-weight: 500; color: #000; }
+  .pill-btn svg { width: 15px; height: 15px; }
+  .pop { position: fixed; inset: 0; z-index: 55; background: rgba(0, 0, 0, .5); display: none; justify-content: center; overflow-y: auto; }
+  .pop.open { display: flex; }
+  .pop-page { position: relative; width: 100%; max-width: 420px; min-width: 0; min-height: 100%; height: max-content; background: #fff; padding: 40px 20px 40px; text-align: left; }
+  .pop-close { position: absolute; right: 12px; top: 12px; width: 36px; height: 36px; border: 0; background: none; padding: 9px; }
+  .pop-close svg { width: 18px; height: 18px; display: block; }
+  .pop h3 { margin: 0; font-size: 18px; line-height: 18px; font-weight: 700; }
+  .pop .pop-sub { margin-top: 8px; font-size: 15px; line-height: 15px; color: #999; font-weight: 400; }
+  .side { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 20px; padding-bottom: 10px; border-bottom: 1px dashed #ddd; }
+  .choice { position: relative; display: block; }
+  .choice input { position: absolute; inset: 0; opacity: 0; margin: 0; }
+  .choice span { display: flex; align-items: center; justify-content: center; gap: 5px; border: 1px solid #ddd; border-radius: 4px; font-size: 15px; line-height: 15px; font-weight: 400; background: #fff; }
+  .choice svg { display: none; width: 12px; height: 12px; }
+  .choice input:checked + span svg { display: block; }
+  .choice input:focus-visible + span { outline: 2px solid #5b7bd5; outline-offset: 2px; }
+  .side .choice span { height: 40px; }
+  .side .choice input:checked + span { background: #a3bde2; border-color: #a3bde2; color: #fff; }
+  .rows { margin: 0; padding: 0; list-style: none; }
+  .rows li { display: grid; grid-template-columns: 100px minmax(0, 1fr); align-items: center; margin-top: 10px; min-height: 40px; }
+  .rows .left { text-align: center; font-size: 15px; font-weight: 400; }
+  .rows .right { display: flex; align-items: center; gap: 8px; font-size: 15px; min-width: 0; }
+  .rows .choice span { width: 100px; height: 32px; }
+  .rows .choice input:checked + span { background: #f1f1f1; border-color: #f1f1f1; color: #555; }
+  .rows input[type=text], .rows input[type=tel] { height: 40px; min-width: 0; border: 0; border-radius: 4px; background: #f5f5f5; padding: 0 10px; font: inherit; font-weight: 400; color: #000; }
+  .rows .wide { flex: 1; width: 0; }
+  .rows .tel input { flex: 1; width: 0; padding: 0 4px; text-align: center; }
+  .rows .count { width: 70px; text-align: center; }
+  .pop-submit { display: block; width: 100%; height: 45px; margin-top: 20px; border: 0; border-radius: 4px; background: #000; color: #fff; font-size: 15px; font-weight: 400; }
+  .pop-note { margin-top: 12px; font-size: 12px; line-height: 1.6; color: #999; font-weight: 400; text-align: center; }
+
+  /* ---------- 마지막 인사, 공유 ---------- */
+  .ending { position: relative; margin-top: 70px; aspect-ratio: 380 / 556; overflow: hidden; background: #f7f7f7 center / cover no-repeat; color: #fff; }
+  .ending::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .2); }
+  .ending-msg { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); font-size: 18px; line-height: 28.8px; letter-spacing: .4px; }
+  .ending-names { position: absolute; left: 0; right: 0; bottom: 13%; font-size: 16px; line-height: 16px; }
+  .share { width: 90%; margin: 30px auto 0; border-top: 1px solid #ddd; padding: 20px 0 10px; }
+  .share button { display: flex; align-items: center; gap: 6px; margin: 0 auto; padding: 10px 14px; border: 0; background: none; font-size: 15px; line-height: 15px; font-weight: 500; color: #000; }
+  .share button + button { margin-top: 10px; }
+  .share svg { width: 15px; height: 15px; }
+  .foot { height: 70px; }
+  .toast { position: fixed; left: 50%; bottom: 34px; transform: translate(-50%, 20px); z-index: 70; background: rgba(20, 28, 47, .94); color: #fff; font-size: 14px; line-height: 1.4; padding: 10px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; white-space: nowrap; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- 사진 칸 안내 (본인 확인용) ---------- */
+  .slot-hint { display: none; }
+  .edit .slot-empty { outline: 2px dashed #9aa3b5; outline-offset: -5px; }
+  .edit .slot-empty .slot-hint, .edit .slot-hint.block {
+    display: block; font-family: var(--font-body); font-size: 11px; font-weight: 600; line-height: 1.4; color: #5c6577;
+    background: rgba(255, 255, 255, .92); padding: 3px 8px; border-radius: 6px; letter-spacing: 0; white-space: nowrap;
+  }
+  .edit .slot-empty > .slot-hint { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 3; }
+  .edit .cover.slot-empty > .slot-hint { bottom: auto; top: 10px; }
+  .edit .tl-thumb.slot-empty svg, .edit .pf-frame.slot-empty svg { display: none; }
+  .edit .tl-thumb.slot-empty > .slot-hint { bottom: 50%; transform: translate(-50%, 50%); }
+  .edit-chip { display: none; }
+  .edit .edit-chip { display: block; position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 45; background: #fff7d6; color: #5c4a00; border: 1px solid #ecd98a; font-size: 11px; line-height: 1.5; padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body class="locked">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="chalk" x="-5%" y="-10%" width="110%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="4" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" result="rough"/>
+    <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.8 3.1" result="mask"/>
+    <feComposite in="rough" in2="mask" operator="in"/>
+  </filter>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21.4C5.4 16.3 2 12.6 2 8.6 2 5.5 4.4 3.2 7.3 3.2c1.9 0 3.6.9 4.7 2.5 1.1-1.6 2.8-2.5 4.7-2.5 2.9 0 5.3 2.3 5.3 5.4 0 4-3.4 7.7-10 12.8z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.400 2.900 1.100-6.100-4.500-4.200 6.100-.8z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M7.2 2.5c.5-.5 1.300-.5 1.800.1l2.600 3.300c.4.5.4 1.200 0 1.700L10 9.600c1.100 2 2.500 3.400 4.500 4.500l2-1.600c.5-.4 1.200-.4 1.700 0l3.300 2.600c.6.5.6 1.300.1 1.800l-1.900 1.900c-.9.9-2.200 1.200-3.400.8C10.700 17.800 6.300 13.400 4.500 7.800c-.4-1.200-.1-2.500.8-3.400z"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="5" fill="currentColor"/><path d="M6.5 9l5.500 4.200L17.500 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></symbol>
+  <symbol id="i-navi" viewBox="0 0 16 18"><path d="M8 .8l6.500 3.700v8L8 17.200 1.500 12.500v-8z" fill="#3b78dc"/><path d="M5.2 11.200V8.600a1 1 0 0 1 1-1h3.100V5.900l2.600 2.500-2.600 2.500V9.200H6.800v2z" fill="#fff"/></symbol>
+  <symbol id="i-train" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M5.5 3h9A1.500 1.500 0 0 1 16 4.500v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8A1.500 1.500 0 0 1 5.500 3zM4 9h12M10 3v6M7 17l1-2.500M13 17l-1-2.500M7 11.800h.01M13 11.800h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.300l3 3 6-6.300" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M10 14a4.200 4.200 0 0 0 6 0l3-3a4.200 4.200 0 0 0-6-6l-1 1M14 10a4.200 4.200 0 0 0-6 0l-3 3a4.200 4.200 0 0 0 6 6l1-1"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.600 2 11c0 2.800 1.800 5.300 4.600 6.700-.2.800-.7 2.600-.8 3-.1.500.2.500.4.400.2-.1 2.800-1.900 3.900-2.700.6.100 1.200.1 1.900.1 5.500 0 10-3.600 10-8S17.500 3 12 3z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" d="M3 3l18 18M21 3L3 21"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 184 184"><path fill="#fdfdfb" fill-rule="evenodd" d="M0 0H184V184H0Z M92 152.8 C50 122.9 22 96.9 22 67 C22 44.9 40.2 30.6 59.8 30.6 C73.8 30.6 85 37.1 92 48.8 C99 37.1 110.2 30.6 124.2 30.6 C143.8 30.6 162 44.9 162 67 C162 96.9 134 122.9 92 152.8 Z"/></symbol>
+</svg>
+
+<!-- 시작 화면 -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-stage">
+    <i class="ih ih-1"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></i>
+    <i class="ih ih-2"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></i>
+    <i class="ih ih-3"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></i>
+    <i class="ih ih-4"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></i>
+    <i class="ih ih-5"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></i>
+    <i class="ih ih-6"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></i>
+    <div class="ip ip1"><div class="ip-clip" data-photo="intro1" id="introClip1"></div><svg class="ip-frame" viewBox="0 0 184 184"><use href="#i-paper"/></svg></div>
+    <div class="ip ip2"><div class="ip-clip" data-photo="intro2" id="introClip2"></div><svg class="ip-frame" viewBox="0 0 184 184"><use href="#i-paper"/></svg></div>
+    <div class="intro-text">Happy<br>Birthday!</div>
+  </div>
+</div>
+
+<main class="card">
+
+  <!-- 표지 -->
+  <header class="cover" id="cover" data-photo-host="main">
+    <div class="cover-photo" data-photo="main"></div>
+    <svg class="cover-doodle" viewBox="0 0 400 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".88" filter="url(#chalk)">
+        <path d="M112 560 H288"/>
+        <rect x="130" y="492" width="140" height="68" rx="8"/>
+        <rect x="156" y="440" width="88" height="52" rx="8"/>
+        <path d="M130 514 q11.7 14 23.3 0 q11.7 14 23.3 0 q11.7 14 23.4 0 q11.7 14 23.3 0 q11.7 14 23.3 0 q11.7 14 23.4 0"/>
+        <path d="M156 458 q11 12 22 0 q11 12 22 0 q11 12 22 0 q11 12 22 0"/>
+        <path d="M200 440 V408"/>
+        <path d="M200 404 q-9 -12 0 -25 q9 13 0 25 z"/>
+        <ellipse cx="58" cy="398" rx="29" ry="37"/>
+        <path d="M58 435 l-5 8 h10 z M58 443 q-12 28 3 56 q12 26 -3 52"/>
+        <ellipse cx="344" cy="380" rx="27" ry="35"/>
+        <path d="M344 415 l-5 8 h10 z M344 423 q12 30 -2 58 q-12 26 4 54"/>
+        <ellipse cx="312" cy="446" rx="20" ry="26"/>
+        <path d="M312 472 l-4 7 h8 z M312 479 q-9 24 2 46"/>
+        <path d="M46 112 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 z"/>
+        <path d="M356 96 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5 z"/>
+        <path d="M96 330 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 z"/>
+        <path d="M300 322 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 z"/>
+        <path d="M356 590 q-9 -7 -9 -13 a5 5 0 0 1 9 -3 a5 5 0 0 1 9 3 q0 6 -9 13 z"/>
+        <path d="M40 606 q-8 -6 -8 -11 a4.5 4.5 0 0 1 8 -3 a4.5 4.5 0 0 1 8 3 q0 5 -8 11 z"/>
+      </g>
+    </svg>
+    <h1 class="cover-title"><span>FIRST</span><span>BIRTHDAY</span></h1>
+    <p class="cover-sub" id="coverSub"></p>
+    <p class="cover-info"><span id="coverDate"></span><br><span id="coverVenue"></span></p>
+    <span class="slot-hint">표지 사진: photos/main.jpg</span>
+  </header>
+
+  <!-- 초대글 -->
+  <section class="greeting reveal">
+    <h2 class="sec-title">Invitation</h2>
+    <div class="greeting-msg" id="greeting"></div>
+  </section>
+  <section class="calls reveal" id="calls"></section>
+
+  <!-- 프로필 -->
+  <section class="profile reveal">
+    <h2 class="sec-title">Profile</h2>
+    <p class="pf-sub">우리 아기를 소개해요</p>
+    <article class="pf-card">
+      <div class="pf-photo">
+        <div class="pf-frame" data-photo="profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>
+          <span class="slot-hint">photos/profile.jpg</span>
+        </div>
+        <svg class="pf-deco pf-heart" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart" style="color:var(--main)"/></svg>
+        <svg class="pf-deco pf-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star" style="color:var(--main)"/></svg>
+        <svg class="pf-deco pf-dot" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/></svg>
+      </div>
+      <p class="pf-name"><span class="pf-tag">Baby</span><strong id="babyName"></strong></p>
+      <div class="pf-bio" id="profileText"></div>
+    </article>
+  </section>
+
+  <!-- 달력 -->
+  <section class="calendar reveal">
+    <div class="cal-head">
+      <p class="cal-date" id="calDate"></p>
+      <p class="cal-time" id="calTime"></p>
+    </div>
+    <div class="cal-grid" id="calGrid" role="img"></div>
+    <p class="dday"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart" style="color:var(--main)"/></svg><span id="dday"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart" style="color:var(--main)"/></svg></p>
+  </section>
+
+  <!-- 갤러리 (사진이 있을 때만 보임) -->
+  <section class="gallery reveal" id="gallerySec" hidden>
+    <h2 class="sec-title">Gallery</h2>
+    <div class="gallery-grid" id="galleryGrid"></div>
+    <p class="slot-hint block" style="display:inline-block;margin-top:12px">갤러리: photos/gallery1.jpg ~ gallery12.jpg (넣은 만큼 표시)</p>
+  </section>
+
+  <!-- 오시는 길 -->
+  <section class="location reveal">
+    <h2 class="sec-title">Location</h2>
+    <p class="map-hall" id="venueName"></p>
+    <p class="map-ad" id="venueAddr"></p>
+    <a class="map-call" id="venueTel"></a>
+    <a class="navi" id="naviKakao" target="_blank" rel="noopener"><svg viewBox="0 0 16 18" aria-hidden="true"><use href="#i-navi"/></svg><span>Kakao<b>navi</b></span></a>
+    <iframe class="map" id="map" title="행사장 지도" loading="lazy"></iframe>
+    <a class="map-detail" id="mapMore" target="_blank" rel="noopener">지도를 자세히 보려면 여기를 눌러주세요</a>
+    <div class="routes">
+      <div class="route">
+        <p class="route-title"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-train"/></svg>지하철</p>
+        <p class="route-desc" id="subway"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 타임라인 -->
+  <section class="timeline">
+    <h2 class="sec-title">Time Line</h2>
+    <div class="tl-list" id="timeline">
+      <svg class="tl-heart" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart" style="color:var(--main)"/></svg>
+    </div>
+  </section>
+
+  <!-- 참석 여부 -->
+  <section class="attend reveal">
+    <h2 class="sec-title">Attend</h2>
+    <span class="sub">참석 여부를 체크해주세요</span>
+    <button class="pill-btn" id="attendOpen" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>참석 여부 체크하기</button>
+  </section>
+
+  <!-- 마지막 인사 -->
+  <section class="ending" data-photo="ending">
+    <p class="ending-msg" id="endingMsg"></p>
+    <p class="ending-names" id="endingNames"></p>
+    <span class="slot-hint">엔딩 배경: photos/ending.jpg</span>
+  </section>
+  <div class="share">
+    <button id="shareBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-share"/></svg>초대장 공유하기</button>
+    <button id="copyBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg>초대장 주소 복사하기</button>
+  </div>
+  <div class="foot"></div>
+</main>
+
+<!-- 참석 여부 입력 -->
+<div class="pop" id="attendPop">
+  <form class="pop-page" id="attendForm" role="dialog" aria-modal="true" aria-labelledby="popTitle">
+    <button class="pop-close" type="button" id="popClose" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h3 id="popTitle">참석여부</h3>
+    <p class="pop-sub">참석여부를 체크해주세요!</p>
+    <div class="side">
+      <label class="choice"><input type="radio" name="aSide" value="dad" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart" style="color:#f9c6dc"/></svg>아빠측</span></label>
+      <label class="choice"><input type="radio" name="aSide" value="mom"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart" style="color:#f9c6dc"/></svg>엄마측</span></label>
+    </div>
+    <ul class="rows">
+      <li><div class="left">참석여부</div><div class="right">
+        <label class="choice"><input type="radio" name="aAttend" value="참석" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check" style="color:#333"/></svg>참석</span></label>
+        <label class="choice"><input type="radio" name="aAttend" value="불참석"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check" style="color:#333"/></svg>불참석</span></label>
+      </div></li>
+      <li><label class="left" for="aName">성함</label><div class="right"><input class="wide" id="aName" type="text" maxlength="20" autocomplete="name" required></div></li>
+      <li><div class="left">전화번호</div><div class="right tel">
+        <input id="aTel1" type="tel" inputmode="numeric" maxlength="3" aria-label="전화번호 앞자리"><span>-</span>
+        <input id="aTel2" type="tel" inputmode="numeric" maxlength="4" aria-label="전화번호 가운데 자리"><span>-</span>
+        <input id="aTel3" type="tel" inputmode="numeric" maxlength="4" aria-label="전화번호 끝자리">
+      </div></li>
+      <li><div class="left">식사예정</div><div class="right">
+        <label class="choice"><input type="radio" name="aFood" value="예정" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check" style="color:#333"/></svg>예정</span></label>
+        <label class="choice"><input type="radio" name="aFood" value="미예정"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check" style="color:#333"/></svg>미예정</span></label>
+      </div></li>
+      <li><label class="left" for="aCount">본인포함 총</label><div class="right"><input class="count" id="aCount" type="tel" inputmode="numeric" maxlength="2"> 명</div></li>
+    </ul>
+    <button class="pop-submit" type="submit">참석여부 등록하기</button>
+    <p class="pop-note">버튼을 누르면 문자 앱이 열리고, 작성한 내용이 채워진 문자를 보내실 수 있어요.</p>
+  </form>
+</div>
+
+<!-- 갤러리 크게 보기 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <img id="lbImg" alt="">
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="닫기">&times;</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="이전 사진">&lsaquo;</button>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="다음 사진">&rsaquo;</button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
+
+<div class="edit-chip">확인용 화면: 사진 칸 안내는 공유 링크에서 보이지 않아요</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =====================================================================
+   초대장 내용: 문구나 정보를 바꾸려면 아래 INVITE 값만 고치면 됩니다.
+   사진은 photos 폴더에 정해진 이름으로 넣으면 자동으로 들어갑니다.
+   (photos/README.txt 참고)
+   ===================================================================== */
+const INVITE = {
+  baby: { fullName: '박지안', nick: '지안이' },
+  dad: { name: '박주윤', phone: '010-9526-5802' },
+  mom: { name: '윤소영', phone: '010-3332-2418' },
+  event: { date: '2026-12-26', hour: 11, minute: 0 },
+  venue: {
+    name: '더 이터리 포포인츠 바이 쉐라톤 수원 16층',
+    address: '경기 수원시 팔달구 효원로307번길 27',
+    phone: '031-784-9344',
+    mapName: '포포인츠 바이 쉐라톤 수원',
+    lat: 37.2622132277297,
+    lng: 127.035589842413,
+    subway: '수인분당선 수원시청역 10번출구에서 370m',
+  },
+  greeting: [
+    '지안이가 세상에 온 지 어느덧 1년이 되었습니다.',
+    '그동안 아낌없이 사랑해 주신 분들을 모시고',
+    '작은 자리를 마련했습니다.',
+    '함께하셔서 지안이의 첫 생일을 축하해 주세요.',
+  ],
+  profile: ['엄마 아빠에게 찾아온 가장 큰 선물,', '지안이가 첫 번째 생일을 맞았어요.'],
+  timeline: [
+    { title: '태어난 날', text: ['세상에 온 걸 환영해,', '우리의 작은 기적.'] },
+    { title: '100일', text: ['하루하루 자라는 모습이', '신기하고 고마운 날들.'] },
+    { title: '첫 걸음', text: ['아장아장 내딛은 첫 발,', '온 가족이 박수쳤던 날.'] },
+    { title: '첫 생일', text: ['건강하게 자라줘서 고마워,', '첫 번째 생일을 축하해!'] },
+  ],
+  ending: '건강하게 잘 자랄게요.',
+  galleryMax: 12,
+};
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const icon = (id) => '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#' + id + '"/></svg>';
+const lines = (host, arr) => arr.forEach((t) => host.appendChild(el('p', '', t)));
+const digits = (s) => s.replace(/\D/g, '');
+const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+const smsLink = (phone, body) => 'sms:' + digits(phone) + (body ? (isIOS ? '&' : '?') + 'body=' + encodeURIComponent(body) : '');
+
+/* 본인 확인용 화면: 내 컴퓨터에서 열었거나 주소 끝에 ?edit=1 을 붙였을 때 사진 칸 안내를 보여 줍니다. */
+const params = new URLSearchParams(location.search);
+const isLocal = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
+const editMode = params.get('edit') === '1' || (isLocal && params.get('edit') !== '0');
+if (editMode) document.documentElement.classList.add('edit');
+
+/* ---------- 날짜 ---------- */
+const [Y, M, D] = INVITE.event.date.split('-').map(Number);
+const eventDay = new Date(Y, M - 1, D);
+const DOW = ['일', '월', '화', '수', '목', '금', '토'];
+const ampm = INVITE.event.hour < 12 ? '오전' : '오후';
+const h12 = INVITE.event.hour % 12 || 12;
+const timeText = ampm + ' ' + h12 + '시' + (INVITE.event.minute ? ' ' + INVITE.event.minute + '분' : '');
+
+$('coverSub').textContent = INVITE.baby.nick + '의 첫 번째 생일';
+$('coverDate').textContent = Y + '년 ' + M + '월 ' + D + '일 ' + DOW[eventDay.getDay()] + '요일 ' + timeText;
+$('coverVenue').textContent = INVITE.venue.name;
+
+/* ---------- 초대글, 부모님 연락처 ---------- */
+lines($('greeting'), INVITE.greeting);
+[['아빠', INVITE.dad], ['엄마', INVITE.mom]].forEach(([role, p]) => {
+  const row = el('div', 'call-box');
+  row.appendChild(el('span', '', p.name));
+  const dots = el('span', 'call-dots'); dots.innerHTML = icon('i-dots');
+  const call = el('a', 'tel'); call.href = 'tel:' + digits(p.phone); call.setAttribute('aria-label', role + ' ' + p.name + '에게 전화하기'); call.innerHTML = icon('i-phone');
+  const sms = el('a', 'sms'); sms.href = smsLink(p.phone); sms.setAttribute('aria-label', role + ' ' + p.name + '에게 문자 보내기'); sms.innerHTML = icon('i-sms');
+  row.append(dots, call, sms);
+  $('calls').appendChild(row);
+});
+
+/* ---------- 프로필 ---------- */
+$('babyName').textContent = INVITE.baby.fullName;
+lines($('profileText'), INVITE.profile);
+
+/* ---------- 달력, D-day ---------- */
+$('calDate').textContent = M + '/' + D;
+$('calTime').textContent = DOW[eventDay.getDay()] + '요일 ' + timeText;
+(function calendar() {
+  const grid = $('calGrid');
+  grid.setAttribute('aria-label', Y + '년 ' + M + '월 달력, ' + D + '일 ' + DOW[eventDay.getDay()] + '요일');
+  const first = new Date(Y, M - 1, 1).getDay();
+  const last = new Date(Y, M, 0).getDate();
+  for (let i = 0; i < first; i++) grid.appendChild(el('div'));
+  for (let d = 1; d <= last; d++) {
+    const cell = el('div', (first + d - 1) % 7 === 0 ? 'sun' : '');
+    if (d === D) { cell.className = 'hit'; cell.appendChild(el('span', '', d)); } else cell.textContent = d;
+    grid.appendChild(cell);
+  }
+})();
+(function dday() {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diff = Math.round((eventDay - today) / 86400000);
+  const nick = INVITE.baby.nick;
+  $('dday').textContent = diff > 0 ? nick + '의 생일 파티 ' + diff + '일 전'
+    : diff === 0 ? nick + '의 생일 파티가 오늘입니다'
+    : nick + '의 생일 파티가 ' + (-diff) + '일 지났습니다';
+})();
+
+/* ---------- 오시는 길 ---------- */
+(function locationSection() {
+  const v = INVITE.venue;
+  $('venueName').textContent = v.name;
+  $('venueAddr').textContent = v.address;
+  $('venueTel').textContent = v.phone;
+  $('venueTel').href = 'tel:' + digits(v.phone);
+  $('subway').textContent = v.subway;
+  const n = encodeURIComponent(v.mapName);
+  $('naviKakao').href = 'https://map.kakao.com/link/to/' + n + ',' + v.lat + ',' + v.lng;
+  $('naviKakao').setAttribute('aria-label', '카카오맵으로 길찾기');
+  $('mapMore').href = 'https://map.kakao.com/link/map/' + n + ',' + v.lat + ',' + v.lng;
+  const dx = 0.0030, dy = 0.0021;
+  $('map').src = 'https://www.openstreetmap.org/export/embed.html?bbox=' + [v.lng - dx, v.lat - dy, v.lng + dx, v.lat + dy].join('%2C') + '&layer=mapnik&marker=' + v.lat + '%2C' + v.lng;
+})();
+
+/* ---------- 타임라인 ---------- */
+INVITE.timeline.forEach((item, i) => {
+  const row = el('div', 'tl-item' + (i % 2 ? ' rev' : ''));
+  const ph = el('div', 'tl-thumb'); ph.dataset.photo = 'timeline' + (i + 1);
+  ph.innerHTML = icon('i-heart');
+  ph.appendChild(el('span', 'slot-hint', 'timeline' + (i + 1) + '.jpg'));
+  const body = el('div', 'tl-content');
+  body.appendChild(el('h3', '', item.title));
+  const desc = el('p'); item.text.forEach((t, k) => { if (k) desc.appendChild(el('br')); desc.appendChild(document.createTextNode(t)); });
+  body.appendChild(desc);
+  row.append(ph, body);
+  $('timeline').appendChild(row);
+});
+/* 스크롤에 따라 하트가 선을 따라 내려갑니다. */
+(function timelineProgress() {
+  const list = $('timeline');
+  const items = [...list.querySelectorAll('.tl-item')];
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const r = list.getBoundingClientRect();
+    const span = r.height - 122;
+    const p = span > 0 ? Math.min(1, Math.max(0, (innerHeight * 0.55 - (r.top + 61)) / span)) : 0;
+    list.style.setProperty('--p', p.toFixed(4));
+    const heartY = 61 + span * p;
+    items.forEach((it) => it.classList.toggle('active', it.offsetTop + 61 <= heartY + 1));
+  }
+  const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', request, { passive: true });
+  addEventListener('resize', request);
+  update();
+})();
+
+/* ---------- 마지막 인사 ---------- */
+$('endingMsg').textContent = INVITE.ending;
+$('endingNames').textContent = '아빠 ' + INVITE.dad.name + 'ㆍ엄마 ' + INVITE.mom.name;
+
+/* ---------- 사진 불러오기 ---------- */
+const EXT = ['jpg', 'jpeg', 'png', 'webp'];
+function findPhoto(base) {
+  return new Promise((resolve) => {
+    let i = 0;
+    (function next() {
+      if (i >= EXT.length) return resolve(null);
+      const src = 'photos/' + base + '.' + EXT[i++];
+      const im = new Image();
+      im.onload = () => resolve(src);
+      im.onerror = next;
+      im.src = src;
+    })();
+  });
+}
+const slotJobs = [...document.querySelectorAll('[data-photo]')].map(async (node) => {
+  const src = await findPhoto(node.dataset.photo);
+  const host = node.closest('[data-photo-host]') || node;
+  if (src) { node.style.backgroundImage = 'url("' + src + '")'; node.classList.add('has-photo'); host.classList.add('has-photo'); }
+  else if (!node.classList.contains('ip-clip')) host.classList.add('slot-empty');
+  return [node.dataset.photo, src];
+});
+
+/* 갤러리: gallery1 부터 순서대로, 있는 사진만 */
+const gallery = [];
+let lbIndex = 0;
+(async function loadGallery() {
+  const found = await Promise.all(Array.from({ length: INVITE.galleryMax }, (_, i) => findPhoto('gallery' + (i + 1))));
+  found.filter(Boolean).forEach((src) => gallery.push(src));
+  if (!gallery.length && !editMode) return;
+  $('gallerySec').hidden = false;
+  gallery.forEach((src, i) => {
+    const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', '사진 ' + (i + 1) + ' 크게 보기');
+    const im = el('img'); im.src = src; im.alt = INVITE.baby.nick + ' 사진 ' + (i + 1); im.loading = 'lazy';
+    b.appendChild(im); b.addEventListener('click', () => openLightbox(i));
+    $('galleryGrid').appendChild(b);
+  });
+})();
+function showLightbox() { $('lbImg').src = gallery[lbIndex]; $('lbCount').textContent = (lbIndex + 1) + ' / ' + gallery.length; }
+function openLightbox(i) { lbIndex = i; showLightbox(); $('lightbox').classList.add('open'); document.body.classList.add('locked'); }
+function closeLightbox() { $('lightbox').classList.remove('open'); document.body.classList.remove('locked'); }
+function stepLightbox(d) { lbIndex = (lbIndex + d + gallery.length) % gallery.length; showLightbox(); }
+$('lbClose').addEventListener('click', closeLightbox);
+$('lbPrev').addEventListener('click', () => stepLightbox(-1));
+$('lbNext').addEventListener('click', () => stepLightbox(1));
+$('lightbox').addEventListener('click', (e) => { if (e.target.id === 'lightbox' || e.target.id === 'lbImg') closeLightbox(); });
+
+/* ---------- 시작 화면 ---------- */
+(async function intro() {
+  const node = $('intro');
+  const done = () => { node.classList.add('done'); document.body.classList.remove('locked'); };
+  node.addEventListener('click', done);
+  const photos = Object.fromEntries(await Promise.all(slotJobs));
+  if (!photos.intro1) $('introClip1').textContent = INVITE.baby.nick.replace(/이$/, '');
+  if (!photos.intro2) $('introClip2').textContent = '첫돌';
+  setTimeout(done, 3600);
+})();
+
+/* ---------- 스크롤 등장 ---------- */
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((n) => io.observe(n));
+} else document.querySelectorAll('.reveal').forEach((n) => n.classList.add('in'));
+
+/* ---------- 참석 여부 (문자로 전달) ---------- */
+const openPop = () => { $('attendPop').classList.add('open'); document.body.classList.add('locked'); $('aName').focus(); };
+const closePop = () => { $('attendPop').classList.remove('open'); document.body.classList.remove('locked'); };
+$('attendOpen').addEventListener('click', openPop);
+$('popClose').addEventListener('click', closePop);
+$('attendPop').addEventListener('click', (e) => { if (e.target.id === 'attendPop') closePop(); });
+[['aTel1', 'aTel2', 3], ['aTel2', 'aTel3', 4]].forEach(([from, to, len]) => $(from).addEventListener('input', () => { if ($(from).value.length >= len) $(to).focus(); }));
+function attendMessage(f) {
+  const tel = [$('aTel1').value, $('aTel2').value, $('aTel3').value].map((v) => v.trim()).filter(Boolean).join('-');
+  const parts = ['[' + INVITE.baby.nick + ' 첫돌 참석여부] ' + $('aName').value.trim(), f.aAttend.value];
+  if (f.aAttend.value === '참석') { parts.push('식사 ' + f.aFood.value); if ($('aCount').value.trim()) parts.push('총 ' + $('aCount').value.trim() + '명'); }
+  if (tel) parts.push(tel);
+  return parts.join(' / ');
+}
+$('attendForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const to = f.aSide.value === 'mom' ? INVITE.mom : INVITE.dad;
+  location.href = smsLink(to.phone, attendMessage(f));
+  closePop();
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closePop(); closeLightbox(); } });
+
+/* ---------- 공유 ---------- */
+let toastTimer;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2200); }
+const shareUrl = () => location.origin + location.pathname;
+async function copyUrl() {
+  const url = shareUrl();
+  try { await navigator.clipboard.writeText(url); }
+  catch (err) { const ta = el('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  toast('초대장 주소를 복사했어요');
+}
+$('copyBtn').addEventListener('click', copyUrl);
+$('shareBtn').addEventListener('click', async () => {
+  if (navigator.share) { try { await navigator.share({ title: document.title, text: document.querySelector('meta[name=description]').content, url: shareUrl() }); } catch (err) { /* 공유 취소 */ } }
+  else copyUrl();
+});
+</script>
+</body>
+</html>
