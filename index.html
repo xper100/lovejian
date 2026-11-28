@@ -218,7 +218,10 @@
 
   /* ---------- 마지막 인사, 공유 ---------- */
   .ending { position: relative; margin-top: 10px; aspect-ratio: 380 / 556; overflow: hidden; background: linear-gradient(#dccfc2, #c5b09f) center / cover no-repeat; color: #fff; }
-  .ending.has-photo::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .2); }
+  /* 사진이 들어가면 얼굴을 가리지 않도록 글자를 위쪽 여백으로 올립니다. */
+  .ending.has-photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(52, 36, 74, .30) 0%, rgba(52, 36, 74, 0) 30%); }
+  .ending.has-photo .ending-msg { top: 8.5%; transform: none; }
+  .ending.has-photo .ending-names { top: 15.5%; bottom: auto; }
   .ending-msg, .ending-names { text-shadow: 0 1px 5px rgba(84, 62, 44, .25); }
   .ending-msg { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); font-size: 18px; line-height: 28.8px; letter-spacing: .4px; }
   .ending-names { position: absolute; left: 0; right: 0; bottom: 13%; font-size: 16px; line-height: 16px; }
