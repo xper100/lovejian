@@ -144,9 +144,9 @@
     scroll-snap-type: x mandatory; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
   }
   .album-track::-webkit-scrollbar { display: none; }
-  .album-slide { position: relative; flex: 0 0 100%; padding: 0; border: 0; background: none; scroll-snap-align: center; scroll-snap-stop: always; }
-  .album-slide img { display: block; width: 100%; height: auto; }
-  .album-slide.empty { aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; background: #f1ebe4; color: #e3cdbd; }
+  .album-slide { position: relative; flex: 0 0 100%; aspect-ratio: 3 / 4; padding: 0; border: 0; background: #f4efe9; scroll-snap-align: center; scroll-snap-stop: always; }
+  .album-slide img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .album-slide.empty { display: flex; align-items: center; justify-content: center; background: #f1ebe4; color: #e3cdbd; }
   .album-slide.empty:nth-child(2) { background: #ebe3d9; }
   .album-slide.empty:nth-child(3) { background: #e9e4dc; }
   .album-slide.empty svg { width: 44px; height: 44px; }
@@ -499,6 +499,8 @@ const INVITE = {
     { title: '첫 생일', text: ['건강하게 자라줘서 고마워,', '첫 번째 생일을 축하해!'] },
   ],
   ending: '건강하게 잘 자랄게요.',
+  /* 갤러리 사진의 [가로, 세로] 크기 목록. photos/gallery1.jpg 부터 순서대로이며, 사진을 더하거나 빼면 이 목록도 같이 고칩니다. */
+  gallery: [[1140,647],[1140,1520],[1140,2027],[1140,1520],[1140,2027],[1140,1520],[1140,1520],[1140,2027],[1140,1520],[1140,1520],[1140,1520],[1140,1520],[1140,641],[1140,2027],[1140,855],[1140,1520],[1140,855],[1140,2027],[1140,855],[1140,855],[1140,814],[1140,855],[1140,1520],[1140,855],[1140,641],[1140,2027],[1140,855],[1140,1520],[1140,855],[1140,641],[1140,1520],[1140,855],[1140,1520],[1140,855],[1140,1520],[1140,1520],[1140,1520],[1140,855],[1140,1520],[1140,1520]],
   galleryMax: 60,
 };
 
@@ -667,6 +669,7 @@ const slotJobs = [...document.querySelectorAll('[data-photo]')].map(async (node)
 const gallery = [];
 let lbIndex = 0;
 async function findGallery() {
+  if (Array.isArray(INVITE.gallery) && INVITE.gallery.length) return INVITE.gallery.map((_, i) => 'photos/gallery' + (i + 1) + '.jpg');
   const found = [];
   for (let start = 1; start <= INVITE.galleryMax; start += 4) {
     const batch = await Promise.all([0, 1, 2, 3].map((k) => findPhoto('gallery' + (start + k))));
@@ -683,7 +686,9 @@ async function findGallery() {
     let slide;
     if (real) {
       slide = el('button', 'album-slide'); slide.type = 'button'; slide.setAttribute('aria-label', '사진 ' + (i + 1) + ' 크게 보기');
-      const im = el('img'); im.src = gallery[i]; im.alt = INVITE.baby.nick + ' 사진 ' + (i + 1); im.draggable = false;
+      const im = el('img'); const size = (INVITE.gallery || [])[i];
+      if (size) { im.width = size[0]; im.height = size[1]; }
+      im.loading = 'lazy'; im.decoding = 'async'; im.alt = INVITE.baby.nick + ' 사진 ' + (i + 1); im.draggable = false; im.src = gallery[i];
       slide.appendChild(im); slide.addEventListener('click', () => openLightbox(i));
     } else {
       slide = el('div', 'album-slide empty slot-empty'); slide.innerHTML = icon('i-heart');
