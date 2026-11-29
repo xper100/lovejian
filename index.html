@@ -644,12 +644,14 @@ $('endingNames').textContent = '아빠 ' + INVITE.dad.name + 'ㆍ엄마 ' + INVI
 
 /* ---------- 사진 불러오기 ---------- */
 const EXT = ['jpg', 'jpeg', 'png', 'webp'];
+/* 사진을 바꿀 때마다 이 값을 바꾸면, 휴대폰에 남아 있던 예전 사진 대신 새 사진이 바로 보입니다. */
+const PHOTO_VER = '20261129-2';
 function findPhoto(base) {
   return new Promise((resolve) => {
     let i = 0;
     (function next() {
       if (i >= EXT.length) return resolve(null);
-      const src = 'photos/' + base + '.' + EXT[i++];
+      const src = 'photos/' + base + '.' + EXT[i++] + '?v=' + PHOTO_VER;
       const im = new Image();
       im.onload = () => resolve(src);
       im.onerror = next;
@@ -669,7 +671,7 @@ const slotJobs = [...document.querySelectorAll('[data-photo]')].map(async (node)
 const gallery = [];
 let lbIndex = 0;
 async function findGallery() {
-  if (Array.isArray(INVITE.gallery) && INVITE.gallery.length) return INVITE.gallery.map((_, i) => 'photos/gallery' + (i + 1) + '.jpg');
+  if (Array.isArray(INVITE.gallery) && INVITE.gallery.length) return INVITE.gallery.map((_, i) => 'photos/gallery' + (i + 1) + '.jpg?v=' + PHOTO_VER);
   const found = [];
   for (let start = 1; start <= INVITE.galleryMax; start += 4) {
     const batch = await Promise.all([0, 1, 2, 3].map((k) => findPhoto('gallery' + (start + k))));
